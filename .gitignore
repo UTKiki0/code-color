@@ -1,3 +1,6 @@
 node_modules
 dist
 .DS_Store
+
+# A large reference photo (2 MB); kept on the Developer's machine only
+reference/IMG_0150.HEIC
