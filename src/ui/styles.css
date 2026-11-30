@@ -1,3 +1,9 @@
+/* The pixel font (SIL Open Font License, see src/ui/fonts/OFL.txt). Each size is its own font. */
+@font-face { font-family: 'Jersey 10'; src: url('./fonts/Jersey10.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Jersey 15'; src: url('./fonts/Jersey15.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Jersey 20'; src: url('./fonts/Jersey20.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Jersey 25'; src: url('./fonts/Jersey25.woff2') format('woff2'); font-display: swap; }
+
 /* Code: Color - visuals. Colors and sizes are variables defined once here.
 
    PIXEL ART SCALE (one rate for all of it): every sprite is drawn at --pixel screen pixels per
@@ -7,7 +13,15 @@
    same size. Art made for other places (characters, bosses) should be sized as its width in art
    pixels times --pixel, so it scales at the same rate. Measured: --tile is about 45 pixels
    (a scale of 1.4) on a 390 pixel wide phone, 40 (1.25) at 360, 35 (1.1) at 320, 51 (1.6) at 430,
-   and 57 (1.8) at the widest. See spec.md, "Pictures", and art/README.md. */
+   and 57 (1.8) at the widest. See spec.md, "Pictures", and art/README.md.
+
+   TEXT (Developer's request, 2026-11-30): the game's text is the Jersey pixel font, sized in the same
+   art pixels. The four Jersey fonts are drawn on different pixel grids: the number in the name is
+   the height of a capital letter in font pixels (Jersey 10 has capitals 10 pixels tall, Jersey 15
+   has 15, and so on). A font pixel is 1/18.67 of the font size for Jersey 10, 1/27 for Jersey 15,
+   1/34 for Jersey 20, and 1/41 for Jersey 25 (measured from the glyph outlines), so each font is
+   shown at that many times --pixel, which makes one font pixel the same size as one art pixel.
+   Only these four sizes are used (the Developer's choice). */
 :root {
   --bg: #fdf3e4;
   --panel: #ffffff;
@@ -45,13 +59,21 @@
   /* Sizes. The game is as wide as the screen allows (up to 440 pixels), but never so wide that it is
      taller than the visible height. Everything above the board grows with the game's width (the
      pictures are drawn at the same scale as the bottles), so the width that fits is
-     (visible height - 235) / 1.56, which was measured and not derived (see plan.md). On the
+     (visible height - 68) / 2.2, which was measured and not derived (see plan.md). On the
      tightest screens this makes the pictures smaller (a scale near 1 instead of 1.4), which the
      Developer accepted so the page never needs to scroll. The board's 7 columns share what is
      left after its padding, border, and 6 gaps. */
-  --game-w: min(calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), clamp(240px, calc((var(--avail-h) - 235px) / 1.56), 440px));
+  --game-w: min(calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), clamp(240px, calc((var(--avail-h) - 68px) / 2.2), 440px));
   --tile: calc((var(--game-w) - (var(--gap) * 6 + 16px)) / 7); /* one board cell, and one sprite tile */
   --pixel: calc(var(--tile) / 32); /* screen pixels per art pixel: the one scale for all pixel art */
+
+  /* The four text sizes: a font and its size in screen pixels (see the note at the top). */
+  --font-s: 'Jersey 10', monospace;  --size-s: calc(18.67 * var(--pixel));  /* capitals 10 art pixels tall */
+  --font-m: 'Jersey 15', monospace;  --size-m: calc(27 * var(--pixel));     /* 15 */
+  --font-l: 'Jersey 20', monospace;  --size-l: calc(34 * var(--pixel));     /* 20 */
+  --font-xl: 'Jersey 25', monospace; --size-xl: calc(41 * var(--pixel));    /* 25 */
+  /* A one-art-pixel outline for text on pictures. */
+  --outline: calc(var(--pixel) * -1) 0 #000, var(--pixel) 0 #000, 0 calc(var(--pixel) * -1) #000, 0 var(--pixel) #000;
 }
 
 * { box-sizing: border-box; }
@@ -59,12 +81,14 @@
 /* The page does not scroll: the game is sized to fit the visible area (see --game-w). #app only
    scrolls as a last resort, when the screen is too short even for the smallest game, so nothing is
    ever cut off and out of reach. */
+h1, h2, h3, strong, b { font-weight: 400; }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
+  font-family: var(--font-s); font-size: var(--size-s); line-height: 1.15;
+  font-synthesis: none; /* the font has one weight: never fake a bold */
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -77,19 +101,19 @@ body {
 
 /* ---- Top bar ---- */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.topbar h1 { margin: 0; font-size: 1.15rem; }
-.topbar .code { letter-spacing: .12em; text-transform: uppercase; font-family: ui-monospace, monospace; font-size: .8em; }
+.topbar h1 { margin: 0; font-family: var(--font-m); font-size: var(--size-m); font-weight: 400; line-height: 1; }
+.topbar .code { text-transform: uppercase; }
 .topbar .color { color: var(--accent); }
 .controls { display: flex; gap: 6px; align-items: center; }
 .controls button { padding: 0 9px; } /* narrow buttons, so the title row does not wrap on a small screen */
-select, button { font: inherit; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); }
-button { cursor: pointer; font-weight: 700; }
+select, button { font-family: var(--font-s); font-size: var(--size-s); font-weight: 400; line-height: 1; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); }
+button { cursor: pointer; }
 
 /* ---- Enemies ---- */
 .enemies { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); justify-items: center; }
 /* An enemy: the canvas picture (drawn at the shared pixel scale, cropped to its drawn area), the
    countdown splats on its upper-right corner, the HP bar below it, and small test notes. */
-.enemy { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; width: calc(82 * var(--pixel)); font-size: .8rem; }
+.enemy { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; width: calc(82 * var(--pixel)); }
 .enemy-stage { position: relative; width: calc(82 * var(--pixel)); height: calc(106 * var(--pixel)); }
 .canvas {
   width: 100%; height: 100%;
@@ -109,26 +133,25 @@ button { cursor: pointer; font-weight: 700; }
 .splat {
   width: calc(32 * var(--pixel)); height: calc(32 * var(--pixel)); display: grid; place-items: center;
   background: url("../../art/Countdown Splat.png") no-repeat; background-size: calc(32 * var(--pixel)) calc(64 * var(--pixel));
-  image-rendering: pixelated; color: #fff; font-weight: 900; font-size: 1.05rem; line-height: 1;
-  /* a dark outline keeps the number readable on the splat */
-  text-shadow: -1px 0 #000, 1px 0 #000, 0 -1px #000, 0 1px #000, -1px -1px #000, 1px 1px #000, -1px 1px #000, 1px -1px #000;
+  image-rendering: pixelated; color: #fff; font-family: var(--font-m); font-size: var(--size-m); line-height: 1;
+  text-shadow: var(--outline); /* a dark outline keeps the number readable on the splat */
 }
 .splat-attack { background-position: 0 0; }
 .splat-ability { background-position: 0 calc(-32 * var(--pixel)); margin-bottom: calc(-6 * var(--pixel)); }
 .splat-ability.soon { animation: abilityPulse .8s ease-in-out infinite; }
 /* The boss is alone, so its notes (ability and shield) sit to the left of it and take no height. */
-.enemy-notes { position: absolute; right: calc(100% + 8px); top: calc(40 * var(--pixel)); width: 105px; text-align: right; }
-.enemy .ability { font-weight: 700; color: var(--accent); }
+.enemy-notes { position: absolute; right: calc(100% + 8px); top: calc(40 * var(--pixel)); width: calc(46 * var(--pixel)); text-align: right; line-height: 1; }
+.enemy .ability { color: var(--accent); }
 .enemy .ability.soon { animation: abilityPulse .8s ease-in-out infinite; }
 .enemy.shielded .canvas { filter: drop-shadow(0 0 3px #3b82f6) drop-shadow(0 0 3px #3b82f6); }
 .enemy.attack .canvas { animation: shake .4s; filter: drop-shadow(0 0 4px #dc2626) drop-shadow(0 0 4px #dc2626); }
 .enemy.empty { width: calc(82 * var(--pixel)); height: calc(106 * var(--pixel)); border: 2px dashed var(--line); border-radius: var(--radius); opacity: .55; display: grid; place-items: center; }
 /* The HP bar sits under the picture with the numbers inside it, as in the Developer's sketch. */
-.hp-bar { position: relative; width: 100%; height: 16px; background: #e5e7eb; border: 2px solid var(--ink); border-radius: 9px; overflow: hidden; }
+.hp-bar { position: relative; width: 100%; height: calc(19 * var(--pixel)); background: #e5e7eb; border: 2px solid var(--ink); border-radius: 9px; overflow: hidden; }
 .hp-bar > .fill { height: 100%; background: #16a34a; transition: width .25s; }
 .hp-bar > span {
-  position: absolute; inset: 0; display: grid; place-items: center; font-size: .68rem; font-weight: 800; color: #fff; line-height: 1; white-space: nowrap;
-  text-shadow: -1px 0 #000, 1px 0 #000, 0 -1px #000, 0 1px #000;
+  position: absolute; inset: 0; display: grid; place-items: center; color: #fff; line-height: 1; white-space: nowrap;
+  text-shadow: var(--outline);
 }
 
 .bar { background: #e5e7eb; border-radius: 6px; height: 10px; overflow: hidden; border: 1px solid var(--ink); }
@@ -137,10 +160,10 @@ button { cursor: pointer; font-weight: 700; }
 
 /* ---- Player ---- */
 .player {
-  position: relative; height: 26px; overflow: hidden; background: #e5e7eb; border: 2px solid var(--ink); border-radius: 13px;
+  position: relative; height: calc(23 * var(--pixel)); overflow: hidden; background: #e5e7eb; border: 2px solid var(--ink); border-radius: 13px;
   display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
-  font-weight: 800; font-size: .8rem; color: #fff; line-height: 1;
-  text-shadow: -1px 0 #000, 1px 0 #000, 0 -1px #000, 0 1px #000;
+  color: #fff; line-height: 1;
+  text-shadow: var(--outline);
 }
 .player .fill { position: absolute; inset: 0 auto 0 0; background: #dc2626; transition: width .25s; }
 .player > span { position: relative; }
@@ -151,27 +174,27 @@ button { cursor: pointer; font-weight: 700; }
 .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .store, .held, .held-empty {
   background: var(--panel); border: 2px solid var(--ink); border-radius: var(--radius);
-  min-height: calc(var(--tile) + 31px); padding: 3px 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  touch-action: none; user-select: none; -webkit-user-select: none; font-size: .8rem; font-weight: 700; text-align: center;
+  min-height: calc(var(--tile) + 19 * var(--pixel) + 15px); padding: 3px 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  touch-action: none; user-select: none; -webkit-user-select: none; text-align: center;
 }
 /* Dim only the shape, so the text label keeps its contrast. */
 .store[data-count="0"] .shape { opacity: .45; }
 .store.full { border-color: var(--accent); box-shadow: 0 0 0 3px #fed7aa; }
 .held { border-color: var(--accent); background: #fff7ed; cursor: grab; }
-.held-empty { border-style: dashed; color: var(--muted); font-weight: 600; }
+.held-empty { border-style: dashed; color: var(--muted); }
 .store .shape, .held .shape { width: var(--tile); height: var(--tile); }
 .meter {
-  position: relative; width: 100%; height: 16px; background: #e5e7eb; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden;
+  position: relative; width: 100%; height: calc(19 * var(--pixel)); background: #e5e7eb; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden;
 }
 .meter > i { display: block; height: 100%; background: #94a3b8; } /* dark text stays readable on both the fill and the track */
-.meter > span { position: absolute; inset: 0; display: grid; place-items: center; font-size: .7rem; font-weight: 800; color: var(--ink); line-height: 1; }
-.held-label { font-size: .75rem; line-height: 1.1; }
+.meter > span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); line-height: 1; }
+.held-label { line-height: 1.1; }
 
 /* ---- Message line ---- */
 .message {
   /* Two lines, clamped: a longer message is cut off with "..." so it never pushes the board around.
      The screen reader reads every message in full. */
-  height: calc(2 * 1.25em + 12px); line-height: 1.25; padding: 5px 10px; font-size: .85rem;
+  height: calc(2 * 1.15em + 12px); line-height: 1.15; padding: 5px 10px;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
   background: var(--panel); border-radius: 10px; border: 2px solid var(--line); color: var(--ink);
 }
@@ -231,22 +254,22 @@ button { cursor: pointer; font-weight: 700; }
 
 /* ---- Floating numbers and combo text (spawned by fx.ts) ---- */
 .fx {
-  position: absolute; z-index: 30; pointer-events: none; font-weight: 900; font-size: 1.35rem; white-space: nowrap;
+  position: absolute; z-index: 30; pointer-events: none; font-family: var(--font-m); font-size: var(--size-m); white-space: nowrap;
   color: var(--ink);
   /* A white outline keeps the text readable over any bottle color. */
-  text-shadow: -2px 0 #fff, 2px 0 #fff, 0 -2px #fff, 0 2px #fff, -1px -1px #fff, 1px 1px #fff, -1px 1px #fff, 1px -1px #fff;
+  text-shadow: calc(var(--pixel) * -1) 0 #fff, var(--pixel) 0 #fff, 0 calc(var(--pixel) * -1) #fff, 0 var(--pixel) #fff, calc(var(--pixel) * -1) calc(var(--pixel) * -1) #fff, var(--pixel) var(--pixel) #fff, calc(var(--pixel) * -1) var(--pixel) #fff, var(--pixel) calc(var(--pixel) * -1) #fff;
   animation: fxRise 1.1s ease-out forwards;
 }
 .fx-damage { color: #b91c1c; }
 .fx-heal { color: var(--green); }
 .fx-paint { color: var(--ink); }
 .fx-paint::before { content: ''; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--c, var(--ink)); border: 2px solid var(--ink); margin-right: .25em; vertical-align: -.05em; }
-.fx-combo { color: var(--accent); font-size: 1.9rem; letter-spacing: .02em; }
-.fx-info { font-size: 1rem; }
+.fx-combo { color: var(--accent); font-family: var(--font-l); font-size: var(--size-l); }
+.fx-info { font-family: var(--font-s); font-size: var(--size-s); }
 
 /* ---- Overlay ---- */
 .overlay { position: absolute; inset: 0; background: rgba(253, 243, 228, .97); display: grid; place-content: center; gap: 12px; text-align: center; border-radius: var(--radius); z-index: 5; }
-.overlay h2 { margin: 0; font-size: 1.8rem; }
+.overlay h2 { margin: 0; font-family: var(--font-l); font-size: var(--size-l); font-weight: 400; line-height: 1; }
 
 /* ---- Animation (turned off by the reduced-motion rule below) ---- */
 .cell.pop .shape { animation: pop calc(.25s * var(--speed, 1)) forwards; }
@@ -276,30 +299,31 @@ button { cursor: pointer; font-weight: 700; }
 }
 
 /* ---- Run progress, boss card, and overlay text ---- */
-.progress { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; padding: 2px 10px; font-weight: 700; font-size: .8rem; }
-.steps { display: flex; gap: 6px; font-size: .9rem; }
-.step { opacity: .35; }
-.step.done { opacity: 1; color: var(--ink); }
-.step.current { opacity: 1; color: var(--accent); font-size: 1.15rem; transform: translateY(-1px); text-decoration: underline; }
+.progress { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; padding: 2px 10px; }
+.steps { display: flex; gap: calc(4 * var(--pixel)); align-items: center; }
+/* One marker per encounter: a square for a battle and a star for a boss, drawn here so they do not
+   depend on the font. Done markers are dark, the current one is orange and larger. */
+.step { width: calc(6 * var(--pixel)); height: calc(6 * var(--pixel)); background: var(--ink); opacity: .3; }
+.step.boss { width: calc(9 * var(--pixel)); height: calc(9 * var(--pixel)); clip-path: polygon(50% 0, 62% 35%, 98% 38%, 70% 60%, 80% 95%, 50% 74%, 20% 95%, 30% 60%, 2% 38%, 38% 35%); }
+.step.done { opacity: 1; }
+.step.current { opacity: 1; background: var(--accent); transform: scale(1.4); }
 .enemies.boss-fight { grid-template-columns: 1fr; }
 .overlay p { margin: 0; max-width: 28ch; justify-self: center; }
 
 /* ---- Weapon choice (after a boss) ---- */
 .choices { display: grid; gap: 8px; width: min(100%, 320px); justify-self: center; }
 .choice { display: grid; gap: 2px; text-align: left; padding: 10px 12px; min-height: 64px; }
-.choice strong { font-size: 1rem; }
-.choice span { font-weight: 400; font-size: .85rem; }
+.choice strong { font-family: var(--font-m); font-size: var(--size-m); font-weight: 400; line-height: 1; }
 
 /* ---- Character select, and the end-of-run buttons ---- */
-.select-heading { margin: 4px 0 0; font-size: 1.3rem; }
+.select-heading { margin: 4px 0 0; font-family: var(--font-l); font-size: var(--size-l); font-weight: 400; line-height: 1; }
 .characters { display: grid; gap: 10px; }
 .character { display: grid; gap: 3px; text-align: left; padding: 12px 14px; min-height: 84px; }
-.character strong { font-size: 1.1rem; }
-.character span { font-weight: 400; font-size: .9rem; }
+.character strong { font-family: var(--font-m); font-size: var(--size-m); font-weight: 400; line-height: 1; }
 .character.locked { background: #e7e0d4; border-style: dashed; cursor: not-allowed; }
 .character.locked strong { color: var(--muted); }
-.character .unlock-hint { font-weight: 700; color: var(--ink); } /* the accent color is too faint on the locked card (3.95:1) */
-.select-note { margin: 0; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 10px; background: #fff7ed; font-size: .9rem; }
+.character .unlock-hint { color: var(--ink); } /* the accent color is too faint on the locked card (3.95:1) */
+.select-note { margin: 0; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 10px; background: #fff7ed; }
 .overlay-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 /* ---- Unlock popup (a placeholder picture until the Developer's sprites arrive) ---- */
@@ -307,10 +331,10 @@ button { cursor: pointer; font-weight: 700; }
   position: absolute; inset: 0; z-index: 8; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center;
   background: var(--bg); border-radius: var(--radius); /* opaque, so the screen behind never shows through */
 }
-.popup h2 { margin: 0; font-size: 1.7rem; color: var(--accent); }
-.popup-name { margin: 0; font-size: 1.5rem; }
+.popup h2 { margin: 0; font-family: var(--font-l); font-size: var(--size-l); font-weight: 400; line-height: 1; color: var(--accent); }
+.popup-name { margin: 0; font-family: var(--font-m); font-size: var(--size-m); font-weight: 400; line-height: 1; }
 .popup p { margin: 0; max-width: 28ch; }
 .sprite.placeholder {
   width: 140px; height: 140px; display: grid; place-items: center; border: 3px dashed var(--ink); border-radius: 24px;
-  background: #fff; font-size: 4.5rem; font-weight: 900; color: var(--ink);
+  background: #fff; font-family: var(--font-xl); font-size: calc(var(--size-xl) * 3); line-height: 1; color: var(--ink);
 }

@@ -134,6 +134,9 @@ function board(state: BattleState, view: ViewOptions): HTMLElement {
   return root;
 }
 
+// Three letters, because a single letter is easy to misread in the pixel font (R looks like B, Y like V).
+const PAINT_LABELS: Record<PaintColor, string> = { red: 'RED', yellow: 'YEL', blue: 'BLU' };
+
 function palette(state: BattleState): HTMLElement {
   const root = el('div', 'palette', { 'aria-label': 'Paint' });
   for (const color of PAINT_COLORS) {
@@ -144,7 +147,7 @@ function palette(state: BattleState): HTMLElement {
     });
     // The label sits inside the meter (a text label as well as the picture and color).
     const meter = el('div', 'meter');
-    meter.append(el('i', '', { style: `width:${(count / PAINT_MAX) * 100}%` }), el('span', '', {}, `${color[0]!.toUpperCase()} ${count}/${PAINT_MAX}`));
+    meter.append(el('i', '', { style: `width:${(count / PAINT_MAX) * 100}%` }), el('span', '', {}, `${PAINT_LABELS[color]} ${count}/${PAINT_MAX}`));
     store.append(el('div', 'shape'), meter);
     root.append(store);
   }
@@ -173,7 +176,7 @@ function progressStrip(p: NonNullable<ViewOptions['progress']>): HTMLElement {
       const boss = k === size - 1; // each stage ends with its boss
       // Done steps are filled, the current step is outlined and bold, and bosses use a star:
       // position is not shown by color alone.
-      steps.append(el('span', `step${boss ? ' boss' : ''}${i < current ? ' done' : ''}${i === current ? ' current' : ''}`, {}, boss ? '\u2605' : '\u25CF'));
+      steps.append(el('span', `step${boss ? ' boss' : ''}${i < current ? ' done' : ''}${i === current ? ' current' : ''}`));
     }
   }
   strip.append(steps);

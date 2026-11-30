@@ -43,3 +43,7 @@ The scale lives in one place, `src/ui/styles.css` (`--tile` and `--pixel`).
   The game shows only that box (so enemies fit three across), at the same scale as the bottles.
 - `Countdown Splat.png`: 32 x 64 pixels, two 32 x 32 splats: red on top (the enemy's attack countdown) and green below (a boss's ability countdown). The number is drawn on top of the splat by the game. The splats sit on the canvas's upper-right corner, the green one above the red one, overlapping the corner because there is no room beside the canvas at this scale.
 
+## Text
+
+The game's text is the Jersey pixel font, drawn at the same scale as the art. One font pixel equals one art pixel (so a letter drawn 10 font pixels tall is 10 art pixels tall, times the scale above). Jersey 10, 15, 20, and 25 are four separate designs (the number is the capital letter height in pixels), and the game uses only those four sizes. The font files are in `src/ui/fonts/` with their licence.
+
