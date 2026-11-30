@@ -137,6 +137,9 @@ function board(state: BattleState, view: ViewOptions): HTMLElement {
 // Three letters, because a single letter is easy to misread in the pixel font (R looks like B, Y like V).
 const PAINT_LABELS: Record<PaintColor, string> = { red: 'RED', yellow: 'YEL', blue: 'BLU' };
 
+// The held mix's label, three letters like the paint labels, so it fits on one line (the card says "Held <name> mix" to screen readers).
+const MIX_LABELS: Record<MixColor, string> = { green: 'GRN', purple: 'PUR', orange: 'ORG' };
+
 function palette(state: BattleState): HTMLElement {
   const root = el('div', 'palette', { 'aria-label': 'Paint' });
   for (const color of PAINT_COLORS) {
@@ -153,7 +156,7 @@ function palette(state: BattleState): HTMLElement {
   }
   if (state.heldMix) {
     const held = el('div', 'held', { 'data-held': state.heldMix, 'aria-label': `Held ${state.heldMix} mix. ${state.heldMix === 'green' ? 'Drag onto your panel to heal, or' : 'Drag onto an enemy, or'} onto the full paint bottle that is not in it to make rainbow.` });
-    held.append(shape(state.heldMix), el('span', 'held-label', {}, `${cap(state.heldMix)} mix`));
+    held.append(shape(state.heldMix), el('span', 'held-label', {}, MIX_LABELS[state.heldMix]));
     root.append(held);
   } else {
     root.append(el('div', 'held-empty', {}, 'No mix held'));

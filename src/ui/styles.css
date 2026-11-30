@@ -184,9 +184,10 @@ button { cursor: pointer; }
 .store.full { border-color: var(--accent); box-shadow: 0 0 0 3px #fed7aa; }
 .held { border-color: var(--accent); background: #fff7ed; cursor: grab; }
 .held-empty { border-style: dashed; color: var(--muted); }
-.store .shape, .held .shape {
+.held .shape { width: var(--tile); height: var(--tile); } /* the held mix is drawn without a tile */
+.store .shape {
   width: var(--tile); height: var(--tile);
-  /* the bottle on the same wooden tile as on the board */
+  /* the paint bottle on the same wooden tile as on the board */
   background-image: url("../../art/Paint bottle.png"), url("../../art/paint tile bg.png");
   background-size: 400% 400%, 100% 100%;
   background-position: calc(var(--col) * 100% / 3) calc(var(--row) * 100% / 3), 0 0;
@@ -198,7 +199,10 @@ button { cursor: pointer; }
 }
 .meter > i { display: block; height: 100%; background: #94a3b8; } /* dark text stays readable on both the fill and the track */
 .meter > span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); line-height: 1; }
-.held-label { line-height: 1.1; }
+.held-label {
+  width: 100%; height: calc(19 * var(--pixel)); display: grid; place-items: center; line-height: 1;
+  background: #e5e7eb; border: 2px solid var(--ink); border-radius: 8px; /* the same pill as the paint labels */
+}
 
 /* ---- Message line ---- */
 .message {
