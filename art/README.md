@@ -42,6 +42,7 @@ The scale lives in one place, `src/ui/styles.css` (`--tile` and `--pixel`).
   Each canvas is drawn inside the same box, 82 x 106 pixels, starting 23 pixels across and 19 down in its square.
   The game shows only that box (so enemies fit three across), at the same scale as the bottles.
 - `Countdown Splat.png`: 32 x 64 pixels, two 32 x 32 splats: red on top (the enemy's attack countdown) and green below (a boss's ability countdown). The number is drawn on top of the splat by the game. The splats sit on the canvas's upper-right corner, the green one above the red one, overlapping the corner because there is no room beside the canvas at this scale.
+- `paint tile bg.png`: 32 x 32 pixels, the wooden tile. It repeats under the whole board, one tile per bottle, with no gap between tiles (so its dark edge pixels draw the grid), and it sits behind each paint storage bottle and the held mix. Its four corner pixel pairs are transparent, and the brown color `#81643c` shows through them. If you redraw it, keep the edge a different shade from the middle so the grid shows, and keep the corners notched or the corners will look square.
 
 ## Text
 

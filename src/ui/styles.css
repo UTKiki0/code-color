@@ -59,12 +59,13 @@
   /* Sizes. The game is as wide as the screen allows (up to 440 pixels), but never so wide that it is
      taller than the visible height. Everything above the board grows with the game's width (the
      pictures are drawn at the same scale as the bottles), so the width that fits is
-     (visible height - 68) / 2.2, which was measured and not derived (see plan.md). On the
+     (visible height - 113) / 2.23, which was measured and not derived (see plan.md). On the
      tightest screens this makes the pictures smaller (a scale near 1 instead of 1.4), which the
      Developer accepted so the page never needs to scroll. The board's 7 columns share what is
      left after its padding, border, and 6 gaps. */
-  --game-w: min(calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), clamp(240px, calc((var(--avail-h) - 68px) / 2.2), 440px));
-  --tile: calc((var(--game-w) - (var(--gap) * 6 + 16px)) / 7); /* one board cell, and one sprite tile */
+  --game-w: min(calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), clamp(200px, calc((var(--avail-h) - 113px) / 2.23), 440px));
+  --board-gap: 0px; /* the board's tiles touch, so their edges draw the grid */
+  --tile: calc((var(--game-w) - (var(--board-gap) * 6 + 4px)) / 7); /* one board cell, and one sprite tile (4px is the board's border) */
   --pixel: calc(var(--tile) / 32); /* screen pixels per art pixel: the one scale for all pixel art */
 
   /* The four text sizes: a font and its size in screen pixels (see the note at the top). */
@@ -100,12 +101,13 @@ body {
 .game { width: var(--game-w); display: flex; flex-direction: column; gap: 6px; position: relative; }
 
 /* ---- Top bar ---- */
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: calc(4 * var(--pixel)); flex-wrap: wrap; }
 .topbar h1 { margin: 0; font-family: var(--font-m); font-size: var(--size-m); font-weight: 400; line-height: 1; }
 .topbar .code { text-transform: uppercase; }
 .topbar .color { color: var(--accent); }
-.controls { display: flex; gap: 6px; align-items: center; }
-.controls button { padding: 0 9px; } /* narrow buttons, so the title row does not wrap on a small screen */
+.controls { display: flex; gap: calc(3 * var(--pixel)); align-items: center; }
+/* The title row is sized in art pixels (the title is 109 wide, the buttons about 100), so it always fits on one line: the game is 224 art pixels wide plus its border. */
+.controls button { padding: 0 calc(5 * var(--pixel)); }
 select, button { font-family: var(--font-s); font-size: var(--size-s); font-weight: 400; line-height: 1; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); }
 button { cursor: pointer; }
 
@@ -182,7 +184,15 @@ button { cursor: pointer; }
 .store.full { border-color: var(--accent); box-shadow: 0 0 0 3px #fed7aa; }
 .held { border-color: var(--accent); background: #fff7ed; cursor: grab; }
 .held-empty { border-style: dashed; color: var(--muted); }
-.store .shape, .held .shape { width: var(--tile); height: var(--tile); }
+.store .shape, .held .shape {
+  width: var(--tile); height: var(--tile);
+  /* the bottle on the same wooden tile as on the board */
+  background-image: url("../../art/Paint bottle.png"), url("../../art/paint tile bg.png");
+  background-size: 400% 400%, 100% 100%;
+  background-position: calc(var(--col) * 100% / 3) calc(var(--row) * 100% / 3), 0 0;
+  background-repeat: no-repeat, no-repeat;
+  background-color: #81643c;
+}
 .meter {
   position: relative; width: 100%; height: calc(19 * var(--pixel)); background: #e5e7eb; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden;
 }
@@ -202,8 +212,12 @@ button { cursor: pointer; }
 
 /* ---- Board ---- */
 .board {
-  display: grid; grid-template-columns: repeat(7, var(--tile)); gap: var(--gap); width: 100%;
-  background: var(--panel); border: 2px solid var(--ink); border-radius: var(--radius); padding: 6px;
+  display: grid; grid-template-columns: repeat(7, var(--tile)); gap: var(--board-gap); width: 100%;
+  /* The wooden tile (art/paint tile bg.png, 32 x 32 art pixels) repeats under the bottles at the
+     same scale as every other picture. The color behind it shows through the tile's four notched
+     corners. The bottles fall over this fixed grid. */
+  background: #81643c url("../../art/paint tile bg.png") 0 0 / var(--tile) var(--tile) repeat; image-rendering: pixelated;
+  border: 2px solid var(--ink); border-radius: var(--radius); padding: 0;
   touch-action: none; user-select: none; -webkit-user-select: none;
   overflow: hidden; /* new bottles fall in from above the board edge */
 }
@@ -299,12 +313,13 @@ button { cursor: pointer; }
 }
 
 /* ---- Run progress, boss card, and overlay text ---- */
-.progress { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; padding: 2px 10px; }
-.steps { display: flex; gap: calc(4 * var(--pixel)); align-items: center; }
+.progress-label { white-space: nowrap; } /* the label is 128 art pixels wide and the markers 70, so both fit on one line in the game's 224 */
+.progress { display: flex; align-items: center; justify-content: space-between; gap: calc(4 * var(--pixel)); background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; padding: 2px calc(4 * var(--pixel)); }
+.steps { display: flex; gap: calc(2 * var(--pixel)); align-items: center; }
 /* One marker per encounter: a square for a battle and a star for a boss, drawn here so they do not
    depend on the font. Done markers are dark, the current one is orange and larger. */
-.step { width: calc(6 * var(--pixel)); height: calc(6 * var(--pixel)); background: var(--ink); opacity: .3; }
-.step.boss { width: calc(9 * var(--pixel)); height: calc(9 * var(--pixel)); clip-path: polygon(50% 0, 62% 35%, 98% 38%, 70% 60%, 80% 95%, 50% 74%, 20% 95%, 30% 60%, 2% 38%, 38% 35%); }
+.step { width: calc(5 * var(--pixel)); height: calc(5 * var(--pixel)); background: var(--ink); opacity: .3; }
+.step.boss { width: calc(8 * var(--pixel)); height: calc(8 * var(--pixel)); clip-path: polygon(50% 0, 62% 35%, 98% 38%, 70% 60%, 80% 95%, 50% 74%, 20% 95%, 30% 60%, 2% 38%, 38% 35%); }
 .step.done { opacity: 1; }
 .step.current { opacity: 1; background: var(--accent); transform: scale(1.4); }
 .enemies.boss-fight { grid-template-columns: 1fr; }
