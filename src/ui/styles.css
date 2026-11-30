@@ -59,13 +59,13 @@
   /* Sizes. The game is as wide as the screen allows (up to 440 pixels), but never so wide that it is
      taller than the visible height. Everything above the board grows with the game's width (the
      pictures are drawn at the same scale as the bottles), so the width that fits is
-     (visible height - 113) / 2.23, which was measured and not derived (see plan.md). On the
+     (visible height - 121) / 2.23, which was measured and not derived (see plan.md). On the
      tightest screens this makes the pictures smaller (a scale near 1 instead of 1.4), which the
      Developer accepted so the page never needs to scroll. The board's 7 columns share what is
      left after its padding, border, and 6 gaps. */
-  --game-w: min(calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), clamp(200px, calc((var(--avail-h) - 113px) / 2.23), 440px));
+  --game-w: min(calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), clamp(200px, calc((var(--avail-h) - 121px) / 2.23), 440px));
   --board-gap: 0px; /* the board's tiles touch, so their edges draw the grid */
-  --tile: calc((var(--game-w) - (var(--board-gap) * 6 + 4px)) / 7); /* one board cell, and one sprite tile (4px is the board's border) */
+  --tile: calc((var(--game-w) - var(--board-gap) * 6) / 7); /* one board cell, and one sprite tile (the board has no border or padding) */
   --pixel: calc(var(--tile) / 32); /* screen pixels per art pixel: the one scale for all pixel art */
 
   /* The four text sizes: a font and its size in screen pixels (see the note at the top). */
@@ -217,7 +217,7 @@ button { cursor: pointer; }
      same scale as every other picture. The color behind it shows through the tile's four notched
      corners. The bottles fall over this fixed grid. */
   background: #81643c url("../../art/paint tile bg.png") 0 0 / var(--tile) var(--tile) repeat; image-rendering: pixelated;
-  border: 2px solid var(--ink); border-radius: var(--radius); padding: 0;
+  border: none; border-radius: var(--radius); padding: 0;
   touch-action: none; user-select: none; -webkit-user-select: none;
   overflow: hidden; /* new bottles fall in from above the board edge */
 }
