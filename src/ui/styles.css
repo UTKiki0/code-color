@@ -184,16 +184,7 @@ button { cursor: pointer; }
 .store.full { border-color: var(--accent); box-shadow: 0 0 0 3px #fed7aa; }
 .held { border-color: var(--accent); background: #fff7ed; cursor: grab; }
 .held-empty { border-style: dashed; color: var(--muted); }
-.held .shape { width: var(--tile); height: var(--tile); } /* the held mix is drawn without a tile */
-.store .shape {
-  width: var(--tile); height: var(--tile);
-  /* the paint bottle on the same wooden tile as on the board */
-  background-image: url("../../art/Paint bottle.png"), url("../../art/paint tile bg.png");
-  background-size: 400% 400%, 100% 100%;
-  background-position: calc(var(--col) * 100% / 3) calc(var(--row) * 100% / 3), 0 0;
-  background-repeat: no-repeat, no-repeat;
-  background-color: #81643c;
-}
+.store .shape, .held .shape { width: var(--tile); height: var(--tile); } /* the paint storage and the held mix are drawn on their plain cards, without the board's tile */
 .meter {
   position: relative; width: 100%; height: calc(19 * var(--pixel)); background: #e5e7eb; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden;
 }
