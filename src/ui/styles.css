@@ -217,7 +217,7 @@ button { cursor: pointer; }
      same scale as every other picture. The color behind it shows through the tile's four notched
      corners. The bottles fall over this fixed grid. */
   background: #81643c url("../../art/paint tile bg.png") 0 0 / var(--tile) var(--tile) repeat; image-rendering: pixelated;
-  border: none; border-radius: var(--radius); padding: 0;
+  border: none; border-radius: 0; padding: 0;
   touch-action: none; user-select: none; -webkit-user-select: none;
   overflow: hidden; /* new bottles fall in from above the board edge */
 }
