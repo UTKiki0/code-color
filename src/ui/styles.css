@@ -28,18 +28,38 @@
   --gap: 4px;
   --radius: 14px;
 
-  /* Sizes. The game is as wide as the screen allows (between 320 and 440 pixels). On a short screen
-     it is narrower so that the whole page fits without scrolling: everything above the board grows
-     with the game's width (the pictures are drawn at the same scale as the bottles), so the width
-     that fits is (screen height - 392) / 1.29, which was measured and not derived. The board's 7
-     columns share what is left after its padding, border, and 6 gaps. */
-  --game-w: min(calc(100vw - 32px), clamp(320px, calc((100dvh - 392px) / 1.29), 440px));
+  /* Phone screens: the notch or Dynamic Island and the home bar are the "safe area" insets (0 on
+     most screens). Browser bars that float over the page (the address bar and toolbars of an in-app
+     browser or of Safari) are NOT part of those insets, so on a phone that has a safe area an extra
+     50px is kept clear at the top and bottom: min(inset * 1000, 50px) is 50px when an inset exists
+     and 0 when it does not. The extra 50px is an estimate from one phone (see spec.md, "Phone
+     screens"); ?safeTop= and ?safeBottom= in the address override the insets for testing. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --bar-top: min(calc(var(--safe-top) * 1000), 50px);
+  --bar-bottom: min(calc(var(--safe-bottom) * 1000), 50px);
+  --pad-top: calc(8px + var(--safe-top) + var(--bar-top));
+  --pad-bottom: calc(12px + var(--safe-bottom) + var(--bar-bottom));
+  --avail-h: calc(100dvh - var(--pad-top) - var(--pad-bottom)); /* the height the game may use */
+
+  /* Sizes. The game is as wide as the screen allows (up to 440 pixels), but never so wide that it is
+     taller than the visible height. Everything above the board grows with the game's width (the
+     pictures are drawn at the same scale as the bottles), so the width that fits is
+     (visible height - 235) / 1.56, which was measured and not derived (see plan.md). On the
+     tightest screens this makes the pictures smaller (a scale near 1 instead of 1.4), which the
+     Developer accepted so the page never needs to scroll. The board's 7 columns share what is
+     left after its padding, border, and 6 gaps. */
+  --game-w: min(calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), clamp(240px, calc((var(--avail-h) - 235px) / 1.56), 440px));
   --tile: calc((var(--game-w) - (var(--gap) * 6 + 16px)) / 7); /* one board cell, and one sprite tile */
   --pixel: calc(var(--tile) / 32); /* screen pixels per art pixel: the one scale for all pixel art */
 }
 
 * { box-sizing: border-box; }
 
+/* The page does not scroll: the game is sized to fit the visible area (see --game-w). #app only
+   scrolls as a last resort, when the screen is too short even for the smallest game, so nothing is
+   ever cut off and out of reach. */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 body {
   margin: 0;
   background: var(--bg);
@@ -48,15 +68,20 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-#app { display: flex; justify-content: center; padding: 8px 16px 12px; }
-.game { width: var(--game-w); display: flex; flex-direction: column; gap: 8px; position: relative; }
+#app {
+  display: flex; justify-content: center; align-items: flex-start;
+  height: 100dvh; overflow-y: auto; overscroll-behavior: none;
+  padding: var(--pad-top) calc(16px + env(safe-area-inset-right, 0px)) var(--pad-bottom) calc(16px + env(safe-area-inset-left, 0px));
+}
+.game { width: var(--game-w); display: flex; flex-direction: column; gap: 6px; position: relative; }
 
 /* ---- Top bar ---- */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.topbar h1 { margin: 0; font-size: 1.25rem; }
+.topbar h1 { margin: 0; font-size: 1.15rem; }
 .topbar .code { letter-spacing: .12em; text-transform: uppercase; font-family: ui-monospace, monospace; font-size: .8em; }
 .topbar .color { color: var(--accent); }
-.controls { display: flex; gap: 8px; align-items: center; }
+.controls { display: flex; gap: 6px; align-items: center; }
+.controls button { padding: 0 9px; } /* narrow buttons, so the title row does not wrap on a small screen */
 select, button { font: inherit; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); }
 button { cursor: pointer; font-weight: 700; }
 
@@ -102,7 +127,7 @@ button { cursor: pointer; font-weight: 700; }
 .hp-bar { position: relative; width: 100%; height: 16px; background: #e5e7eb; border: 2px solid var(--ink); border-radius: 9px; overflow: hidden; }
 .hp-bar > .fill { height: 100%; background: #16a34a; transition: width .25s; }
 .hp-bar > span {
-  position: absolute; inset: 0; display: grid; place-items: center; font-size: .75rem; font-weight: 800; color: #fff; line-height: 1;
+  position: absolute; inset: 0; display: grid; place-items: center; font-size: .68rem; font-weight: 800; color: #fff; line-height: 1; white-space: nowrap;
   text-shadow: -1px 0 #000, 1px 0 #000, 0 -1px #000, 0 1px #000;
 }
 
@@ -111,16 +136,22 @@ button { cursor: pointer; font-weight: 700; }
 .bar.hp > .fill { background: #dc2626; }
 
 /* ---- Player ---- */
-.player { background: var(--panel); border: 2px solid var(--ink); border-radius: var(--radius); padding: 8px 12px; }
+.player {
+  position: relative; height: 26px; overflow: hidden; background: #e5e7eb; border: 2px solid var(--ink); border-radius: 13px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
+  font-weight: 800; font-size: .8rem; color: #fff; line-height: 1;
+  text-shadow: -1px 0 #000, 1px 0 #000, 0 -1px #000, 0 1px #000;
+}
+.player .fill { position: absolute; inset: 0 auto 0 0; background: #dc2626; transition: width .25s; }
+.player > span { position: relative; }
 .player.droppable { box-shadow: 0 0 0 4px #bbf7d0, 0 0 0 6px var(--green); } /* a held green mix is dropped here */
-.player.hit { animation: shake .4s; background: #fee2e2; }
-.player .row { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
+.player.hit { animation: shake .4s; }
 
 /* ---- Paint storage and held mix ---- */
-.palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .store, .held, .held-empty {
   background: var(--panel); border: 2px solid var(--ink); border-radius: var(--radius);
-  min-height: 84px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: calc(var(--tile) + 31px); padding: 3px 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   touch-action: none; user-select: none; -webkit-user-select: none; font-size: .8rem; font-weight: 700; text-align: center;
 }
 /* Dim only the shape, so the text label keeps its contrast. */
@@ -129,15 +160,20 @@ button { cursor: pointer; font-weight: 700; }
 .held { border-color: var(--accent); background: #fff7ed; cursor: grab; }
 .held-empty { border-style: dashed; color: var(--muted); font-weight: 600; }
 .store .shape, .held .shape { width: var(--tile); height: var(--tile); }
-.meter { width: 80%; height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
-.meter > i { display: block; height: 100%; background: var(--ink); }
+.meter {
+  position: relative; width: 100%; height: 16px; background: #e5e7eb; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden;
+}
+.meter > i { display: block; height: 100%; background: #94a3b8; } /* dark text stays readable on both the fill and the track */
+.meter > span { position: absolute; inset: 0; display: grid; place-items: center; font-size: .7rem; font-weight: 800; color: var(--ink); line-height: 1; }
+.held-label { font-size: .75rem; line-height: 1.1; }
 
 /* ---- Message line ---- */
 .message {
-  /* A fixed height of two lines, so a longer message never pushes the board down while you play;
-     a message longer than that scrolls inside the box (it is also read out by the screen reader). */
-  height: calc(2 * 1.3em + 20px); overflow-y: auto; line-height: 1.3;
-  background: var(--panel); border-radius: 10px; padding: 8px 12px; border: 2px solid var(--line); color: var(--ink); font-size: .9rem;
+  /* Two lines, clamped: a longer message is cut off with "..." so it never pushes the board around.
+     The screen reader reads every message in full. */
+  height: calc(2 * 1.25em + 12px); line-height: 1.25; padding: 5px 10px; font-size: .85rem;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  background: var(--panel); border-radius: 10px; border: 2px solid var(--line); color: var(--ink);
 }
 .message.lock { border-color: var(--accent); background: #fff7ed; }
 
@@ -240,7 +276,7 @@ button { cursor: pointer; font-weight: 700; }
 }
 
 /* ---- Run progress, boss card, and overlay text ---- */
-.progress { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; font-weight: 700; font-size: .85rem; }
+.progress { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; padding: 2px 10px; font-weight: 700; font-size: .8rem; }
 .steps { display: flex; gap: 6px; font-size: .9rem; }
 .step { opacity: .35; }
 .step.done { opacity: 1; color: var(--ink); }

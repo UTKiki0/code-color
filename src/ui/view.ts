@@ -142,15 +142,15 @@ function palette(state: BattleState): HTMLElement {
       'data-paint': color, 'data-count': String(count),
       'aria-label': `${cap(color)} paint, ${count} of ${PAINT_MAX}`,
     });
+    // The label sits inside the meter (a text label as well as the picture and color).
     const meter = el('div', 'meter');
-    meter.append(el('i', '', { style: `width:${(count / PAINT_MAX) * 100}%` }));
-    // Shape and text label as well as color, so color is never the only signal.
-    store.append(el('div', 'shape'), el('span', '', {}, `${color[0]!.toUpperCase()} ${count}/${PAINT_MAX}`), meter);
+    meter.append(el('i', '', { style: `width:${(count / PAINT_MAX) * 100}%` }), el('span', '', {}, `${color[0]!.toUpperCase()} ${count}/${PAINT_MAX}`));
+    store.append(el('div', 'shape'), meter);
     root.append(store);
   }
   if (state.heldMix) {
     const held = el('div', 'held', { 'data-held': state.heldMix, 'aria-label': `Held ${state.heldMix} mix. ${state.heldMix === 'green' ? 'Drag onto your panel to heal, or' : 'Drag onto an enemy, or'} onto the full paint bottle that is not in it to make rainbow.` });
-    held.append(shape(state.heldMix), el('span', '', {}, `${cap(state.heldMix)} mix`));
+    held.append(shape(state.heldMix), el('span', 'held-label', {}, `${cap(state.heldMix)} mix`));
     root.append(held);
   } else {
     root.append(el('div', 'held-empty', {}, 'No mix held'));
@@ -223,12 +223,13 @@ export function renderBattle(root: HTMLElement, state: BattleState, view: ViewOp
     enemies.append(enemy ? enemyCard(enemy, view) : el('div', 'enemy empty', {}, 'Defeated'));
   }
 
-  const player = el('section', `player${view.playerHit ? ' hit' : ''}${state.heldMix === 'green' ? ' droppable' : ''}`, { 'aria-label': 'Player' });
-  const row = el('div', 'row');
-  row.append(el('span', '', {}, `You (${WEAPON_INFO[state.weapon].label})`), el('span', '', {}, `HP ${state.playerHp}/${PLAYER_START_HP}`));
-  const bar = el('div', 'bar hp');
-  bar.append(el('div', 'fill', { style: `width:${(state.playerHp / PLAYER_START_HP) * 100}%` }));
-  player.append(row, bar);
+  // Your HP is one slim bar with the name and the numbers inside it, like the enemies' bars.
+  const player = el('section', `player${view.playerHit ? ' hit' : ''}${state.heldMix === 'green' ? ' droppable' : ''}`, { 'aria-label': `Player: ${state.playerHp} of ${PLAYER_START_HP} HP` });
+  player.append(
+    el('div', 'fill', { style: `width:${(state.playerHp / PLAYER_START_HP) * 100}%` }),
+    el('span', '', {}, `You (${WEAPON_INFO[state.weapon].label})`),
+    el('span', '', {}, `HP ${state.playerHp}/${PLAYER_START_HP}`),
+  );
 
   const message = el('div', `message${view.messageIsLock ? ' lock' : ''}`, { role: 'status', 'aria-live': 'polite' }, view.message);
 
