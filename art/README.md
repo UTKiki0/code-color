@@ -51,3 +51,8 @@ The game's text is the Jersey pixel font, drawn at the same scale as the art. On
 ## Temporary: enemy canvases are shrunk
 
 The canvas art is 82 art pixels wide, so three side by side (246) do not fit the 224 art pixel board. Until the Developer redraws the canvases smaller, a battle with three enemies draws the canvases and countdown splats at about 0.87 of the shared scale (`--enemy-pixel` in `src/ui/styles.css`). A lone boss uses the shared scale. When the new art is in (three canvases plus gaps no wider than 224 art pixels), remove `--enemy-pixel`.
+
+## Page background
+
+`Wall bricks.png`: 32 x 32 pixels, the red brick wall behind the whole page, repeating at the shared scale. It is "Bricks 2" from the "N64 texture pack B" by n64guy on OpenGameArt (https://opengameart.org/content/n64-texture-pack-b), licence CC0 (public domain). The pack's other textures are not used and are not in the repository.
+

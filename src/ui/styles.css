@@ -86,7 +86,9 @@ h1, h2, h3, strong, b { font-weight: 400; }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg) url("../../art/Wall bricks.png"); /* the studio wall: one 32 art pixel tile, repeating */
+  background-size: calc(32 * var(--pixel)) calc(32 * var(--pixel));
+  image-rendering: pixelated;
   color: var(--ink);
   font-family: var(--font-s); font-size: var(--size-s); line-height: 1.15;
   font-synthesis: none; /* the font has one weight: never fake a bold */
@@ -103,6 +105,9 @@ body {
 /* ---- Top bar ---- */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: calc(4 * var(--pixel)); flex-wrap: wrap; }
 .topbar h1 { margin: 0; font-family: var(--font-m); font-size: var(--size-m); font-weight: 400; line-height: 1; }
+/* The title sits on a plate like the other panels, because dark ink and orange are unreadable on the brick wall.
+   Its padding is small and in art pixels, so the title row (plate + buttons) still fits the game's 224 art pixel width. */
+.topbar h1 { background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; padding: calc(2 * var(--pixel)) calc(1.5 * var(--pixel)); }
 .topbar .code { text-transform: uppercase; }
 .topbar .color { color: var(--accent); }
 .controls { display: flex; gap: calc(3 * var(--pixel)); align-items: center; }
@@ -145,7 +150,7 @@ button { cursor: pointer; }
 .splat-ability { background-position: 0 calc(-32 * var(--enemy-pixel)); margin-bottom: calc(-6 * var(--enemy-pixel)); }
 .splat-ability.soon { animation: abilityPulse .8s ease-in-out infinite; }
 /* The boss is alone, so its notes (ability and shield) sit to the left of it and take no height. */
-.enemy-notes { position: absolute; right: calc(100% + 8px); top: calc(40 * var(--pixel)); width: calc(46 * var(--pixel)); text-align: right; line-height: 1; }
+.enemy-notes { background: var(--panel); border-radius: 6px; padding: 2px 4px; position: absolute; right: calc(100% + 8px); top: calc(40 * var(--pixel)); width: calc(46 * var(--pixel)); text-align: right; line-height: 1; }
 .enemy .ability { color: var(--accent); }
 .enemy .ability.soon { animation: abilityPulse .8s ease-in-out infinite; }
 .enemy.shielded .canvas { filter: drop-shadow(0 0 3px #3b82f6) drop-shadow(0 0 3px #3b82f6); }
@@ -330,6 +335,8 @@ button { cursor: pointer; }
 
 /* ---- Character select, and the end-of-run buttons ---- */
 .select-heading { margin: 4px 0 0; font-family: var(--font-l); font-size: var(--size-l); font-weight: 400; line-height: 1; }
+/* On a plate like the title, because the dark text is unreadable on the brick wall. */
+.select-heading { background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; padding: calc(2 * var(--pixel)) calc(3 * var(--pixel)); }
 .characters { display: grid; gap: 10px; }
 .character { display: grid; gap: 3px; text-align: left; padding: 12px 14px; min-height: 84px; }
 .character strong { font-family: var(--font-m); font-size: var(--size-m); font-weight: 400; line-height: 1; }
