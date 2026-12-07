@@ -112,17 +112,20 @@ select, button { font-family: var(--font-s); font-size: var(--size-s); font-weig
 button { cursor: pointer; }
 
 /* ---- Enemies ---- */
-.enemies { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); justify-items: center; }
+/* TEMPORARY: three canvases drawn at the shared scale are 246 art pixels wide, wider than the 224 art pixel board,
+   so with three enemies the canvas pictures and splats are shrunk by --enemy-pixel to fit exactly. The Developer will redraw
+   the canvases smaller; then delete --enemy-pixel and use --pixel again. A lone boss keeps the shared scale. */
+.enemies { --enemy-pixel: calc((224 * var(--pixel) - 2 * var(--gap)) / 246); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); justify-items: center; }
 /* An enemy: the canvas picture (drawn at the shared pixel scale, cropped to its drawn area), the
    countdown splats on its upper-right corner, the HP bar below it, and small test notes. */
-.enemy { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; width: calc(82 * var(--pixel)); }
-.enemy-stage { position: relative; width: calc(82 * var(--pixel)); height: calc(106 * var(--pixel)); }
+.enemy { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; width: calc(82 * var(--enemy-pixel)); }
+.enemy-stage { position: relative; width: calc(82 * var(--enemy-pixel)); height: calc(106 * var(--enemy-pixel)); }
 .canvas {
   width: 100%; height: 100%;
   background: url("../../art/Canvases_Normal.png") no-repeat;
-  background-size: calc(256 * var(--pixel)) calc(384 * var(--pixel)); /* the sheet: 2 x 3 canvases of 128 art pixels */
+  background-size: calc(256 * var(--enemy-pixel)) calc(384 * var(--enemy-pixel)); /* the sheet: 2 x 3 canvases of 128 art pixels */
   /* each canvas is drawn in a box 82 x 106 art pixels, starting 23 across and 19 down in its 128 square */
-  background-position: calc((var(--col) * 128 + 23) * var(--pixel) * -1) calc((var(--row) * 128 + 19) * var(--pixel) * -1);
+  background-position: calc((var(--col) * 128 + 23) * var(--enemy-pixel) * -1) calc((var(--row) * 128 + 19) * var(--enemy-pixel) * -1);
   image-rendering: pixelated;
 }
 .canvas-blank { --col: 0; --row: 0; }   /* the boss, for now */
@@ -131,15 +134,15 @@ button { cursor: pointer; }
 .canvas-happy { --col: 1; --row: 1; }
 .canvas-neutral { --col: 0; --row: 2; }
 /* Countdown splats (art/Countdown Splat.png: red on top, green below, 32 art pixels each). */
-.splats { position: absolute; top: 0; right: calc(-6 * var(--pixel)); display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
+.splats { position: absolute; top: 0; right: calc(-6 * var(--enemy-pixel)); display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
 .splat {
-  width: calc(32 * var(--pixel)); height: calc(32 * var(--pixel)); display: grid; place-items: center;
-  background: url("../../art/Countdown Splat.png") no-repeat; background-size: calc(32 * var(--pixel)) calc(64 * var(--pixel));
+  width: calc(32 * var(--enemy-pixel)); height: calc(32 * var(--enemy-pixel)); display: grid; place-items: center;
+  background: url("../../art/Countdown Splat.png") no-repeat; background-size: calc(32 * var(--enemy-pixel)) calc(64 * var(--enemy-pixel));
   image-rendering: pixelated; color: #fff; font-family: var(--font-m); font-size: var(--size-m); line-height: 1;
   text-shadow: var(--outline); /* a dark outline keeps the number readable on the splat */
 }
 .splat-attack { background-position: 0 0; }
-.splat-ability { background-position: 0 calc(-32 * var(--pixel)); margin-bottom: calc(-6 * var(--pixel)); }
+.splat-ability { background-position: 0 calc(-32 * var(--enemy-pixel)); margin-bottom: calc(-6 * var(--enemy-pixel)); }
 .splat-ability.soon { animation: abilityPulse .8s ease-in-out infinite; }
 /* The boss is alone, so its notes (ability and shield) sit to the left of it and take no height. */
 .enemy-notes { position: absolute; right: calc(100% + 8px); top: calc(40 * var(--pixel)); width: calc(46 * var(--pixel)); text-align: right; line-height: 1; }
@@ -317,7 +320,7 @@ button { cursor: pointer; }
 .step.boss { width: calc(8 * var(--pixel)); height: calc(8 * var(--pixel)); clip-path: polygon(50% 0, 62% 35%, 98% 38%, 70% 60%, 80% 95%, 50% 74%, 20% 95%, 30% 60%, 2% 38%, 38% 35%); }
 .step.done { opacity: 1; }
 .step.current { opacity: 1; background: var(--accent); transform: scale(1.4); }
-.enemies.boss-fight { grid-template-columns: 1fr; }
+.enemies.boss-fight { grid-template-columns: 1fr; --enemy-pixel: var(--pixel); }
 .overlay p { margin: 0; max-width: 28ch; justify-self: center; }
 
 /* ---- Weapon choice (after a boss) ---- */

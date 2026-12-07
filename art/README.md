@@ -48,3 +48,6 @@ The scale lives in one place, `src/ui/styles.css` (`--tile` and `--pixel`).
 
 The game's text is the Jersey pixel font, drawn at the same scale as the art. One font pixel equals one art pixel (so a letter drawn 10 font pixels tall is 10 art pixels tall, times the scale above). Jersey 10, 15, 20, and 25 are four separate designs (the number is the capital letter height in pixels), and the game uses only those four sizes. The font files are in `src/ui/fonts/` with their licence.
 
+## Temporary: enemy canvases are shrunk
+
+The canvas art is 82 art pixels wide, so three side by side (246) do not fit the 224 art pixel board. Until the Developer redraws the canvases smaller, a battle with three enemies draws the canvases and countdown splats at about 0.87 of the shared scale (`--enemy-pixel` in `src/ui/styles.css`). A lone boss uses the shared scale. When the new art is in (three canvases plus gaps no wider than 224 art pixels), remove `--enemy-pixel`.
