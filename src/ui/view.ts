@@ -1,7 +1,7 @@
 import type { BattleState, Enemy } from '../game/battle';
 import type { Cell } from '../game/board';
 import { GAME_TITLE } from '../game/title';
-import type { Face } from './enemyart';
+import { ENEMY_TYPE_LABEL, type Face } from './enemyart';
 import { ITEM_INFO } from './items';
 import { WEAPON_INFO, WEAPON_LIST } from './weapons';
 import { PAINT_COLORS, PAINT_MAX, PLAYER_START_HP, isItem, type Bottle, type BossAbility, type MixColor, type PaintColor, type Weapon } from '../game/rules';
@@ -22,7 +22,6 @@ export interface ViewOptions {
   // Run display. These stay the same for every frame of a battle, so replay frames repeat them.
   progress?: { stage: number; encounter: 'battle' | 'boss'; round: number; stageSizes: number[] }; // stageSizes: encounters in each stage
   bossFight?: boolean; // one boss instead of three enemies
-  faces?: Face[]; // each regular enemy's picture, by enemy id (the boss uses the blank canvas)
   testControls?: boolean; // show the weapon dropdown (a test setting)
   restartLabel?: string;
   menuButton?: boolean; // show a Menu button (back to the character select screen) in the top bar
@@ -73,12 +72,12 @@ function enemyCard(enemy: Enemy, view: ViewOptions): HTMLElement {
   const card = el('div', `enemy${view.bossFight ? ' boss' : ''}${shielded ? ' shielded' : ''}${view.attackedEnemies?.includes(enemy.id) ? ' attack' : ''}`, {
     'data-enemy-id': String(enemy.id),
     role: 'group',
-    'aria-label': `${name}: ${Math.max(0, enemy.hp)} of ${enemy.maxHp} HP, attacks in ${enemy.countdown} turns${enemy.ability ? `, ${abilityText(enemy.ability)}` : ''}`,
+    'aria-label': `${name}${enemy.type ? ` (${ENEMY_TYPE_LABEL[enemy.type]})` : ''}: ${Math.max(0, enemy.hp)} of ${enemy.maxHp} HP, attacks in ${enemy.countdown} turns${enemy.ability ? `, ${abilityText(enemy.ability)}` : ''}`,
   });
 
   // The picture, with the countdown splats on its upper-right corner: red for the attack
   // countdown, and for a boss a green one above it for the ability countdown (Developer's sketch).
-  const face: Face = view.bossFight ? 'blank' : view.faces?.[enemy.id] ?? 'blank';
+  const face: Face = view.bossFight ? 'blank' : enemy.type ?? 'happy';
   const stage = el('div', 'enemy-stage');
   stage.append(el('div', `canvas canvas-${face}`));
   const splats = el('div', 'splats');

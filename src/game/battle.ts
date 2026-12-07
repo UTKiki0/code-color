@@ -1,9 +1,10 @@
 import { blotBoard, connectedGroups, createBoard, swap, useItem as useBoardItem, type Board, type BoardEvent, type Cell, type SwapResult } from './board';
 import { isShielded } from './effects';
+import { dealEnemyTypes } from './enemytypes';
 import type { Rng } from './rng';
 import {
   ABILITY_COUNTDOWN, BOSS_HEAL_AMOUNT, INK_BLOT_COUNT, ENEMY_ATTACK_DAMAGE, PAINT_THIEF_AMOUNT, PAINT_COLORS, PAINT_MAX, PLAYER_START_HP, STAGES,
-  greyMatchDamage, type Bottle, type BossAbility, type EffectName, type EnemyDef, type MixColor, type PaintColor, type Weapon,
+  greyMatchDamage, type Bottle, type BossAbility, type EffectName, type EnemyDef, type EnemyType, type MixColor, type PaintColor, type Weapon,
 } from './rules';
 
 export interface Burn {
@@ -19,6 +20,7 @@ export interface Enemy {
   countdown: number; // turns until this enemy attacks
   attack: number; // damage dealt to the player when it attacks
   boss: boolean; // some effects do more damage to a boss
+  type: EnemyType | null; // a regular enemy's type (its face); bosses and test enemies have none
   burn: Burn | null;
   // Bosses only. For every ability but shield, the turns until it acts. For shield, 0 means the
   // shield is up and above 0 is the turns until it returns after paint broke it.
@@ -75,13 +77,16 @@ export interface BattleSetup {
   paint?: Record<PaintColor, number>;
   weapon?: Weapon;
   heldMix?: MixColor | null;
+  dealTypes?: boolean; // give the regular enemies types (the board is made first, so a seed keeps its board)
 }
 
 /** A fresh battle: used to start and to restart, and by runs to start each battle. */
 export function createBattle(rng: Rng, setup: BattleSetup = {}): BattleState {
-  const enemies = setup.enemies ?? STAGES[0]!.battles[0]!;
+  const board = createBoard(rng);
+  const given = setup.enemies ?? STAGES[0]!.battles[0]!;
+  const enemies = setup.dealTypes ? dealEnemyTypes(given, rng) : given;
   return {
-    board: createBoard(rng),
+    board,
     paint: { ...(setup.paint ?? { red: 0, yellow: 0, blue: 0 }) },
     playerHp: setup.playerHp ?? PLAYER_START_HP,
     weapon: setup.weapon ?? 'paintballGun',
@@ -94,6 +99,7 @@ export function createBattle(rng: Rng, setup: BattleSetup = {}): BattleState {
       countdown: e.countdown,
       attack: e.attack ?? ENEMY_ATTACK_DAMAGE,
       boss: e.boss ?? false,
+      type: e.type ?? null,
       burn: null,
       // A shield starts up (countdown 0); every other ability starts its countdown at the full value.
       ability: e.ability ? { kind: e.ability, countdown: e.ability === 'shield' ? 0 : ABILITY_COUNTDOWN } : null,

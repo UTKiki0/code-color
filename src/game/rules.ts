@@ -73,7 +73,22 @@ export interface EnemyDef {
   attack?: number; // damage to the player; defaults to ENEMY_ATTACK_DAMAGE
   boss?: boolean; // some effects do more damage to a boss
   ability?: BossAbility; // bosses only; chosen per run, not listed in STAGES
+  type?: EnemyType; // regular enemies only; dealt when the battle starts, not listed in STAGES
 }
+
+// --- Enemy types (Developer's choice, 2026-12-07) ---
+
+// Regular enemies come in four types, one for each canvas face, and a battle deals three different
+// ones. Each type changes the stage's numbers for that enemy; the boss has no type.
+export type EnemyType = 'happy' | 'angry' | 'tongue' | 'neutral';
+export const ENEMY_TYPES: EnemyType[] = ['happy', 'angry', 'tongue', 'neutral'];
+export const ENEMY_TYPE_EFFECTS: Record<EnemyType, { attackBonus?: number; countdownChange?: number; hpBonus?: number }> = {
+  happy: {}, // the baseline
+  angry: { attackBonus: 1 }, // hits harder
+  tongue: { countdownChange: -1 }, // attacks sooner
+  neutral: { hpBonus: 3 }, // tougher
+};
+export const MIN_ENEMY_COUNTDOWN = 2; // a quick enemy never attacks faster than this
 
 // --- Boss abilities ---
 
@@ -87,7 +102,8 @@ export const PAINT_THIEF_AMOUNT = 3; // paint taken from the player's fullest bo
 
 // A run has three stages. Each is regular battles (rounds, in order) followed by a boss. The later
 // round of a stage is a bit tougher than the earlier one (+2 HP each; Developer's choice, 2026-11-17).
-// Starting values, to tune by playtesting (see spec.md).
+// Starting values, to tune by playtesting (see spec.md). The regular enemies' HP was lowered by 2 on 2026-12-07
+// to make up for the enemy types (see ENEMY_TYPE_EFFECTS), which made fights harder.
 export interface Stage {
   battles: EnemyDef[][]; // one list of enemies per regular battle, in the order they are fought
   boss: EnemyDef;
@@ -95,22 +111,22 @@ export interface Stage {
 export const STAGES: Stage[] = [
   {
     battles: [
+      [{ hp: 8, countdown: 4 }, { hp: 8, countdown: 5 }, { hp: 8, countdown: 6 }],
       [{ hp: 10, countdown: 4 }, { hp: 10, countdown: 5 }, { hp: 10, countdown: 6 }],
-      [{ hp: 12, countdown: 4 }, { hp: 12, countdown: 5 }, { hp: 12, countdown: 6 }],
     ],
     boss: { hp: 30, countdown: 5, attack: 4, boss: true },
   },
   {
     battles: [
+      [{ hp: 10, countdown: 4 }, { hp: 10, countdown: 4 }, { hp: 10, countdown: 5 }],
       [{ hp: 12, countdown: 4 }, { hp: 12, countdown: 4 }, { hp: 12, countdown: 5 }],
-      [{ hp: 14, countdown: 4 }, { hp: 14, countdown: 4 }, { hp: 14, countdown: 5 }],
     ],
     boss: { hp: 40, countdown: 5, attack: 5, boss: true },
   },
   {
     battles: [
+      [{ hp: 12, countdown: 3 }, { hp: 12, countdown: 4 }, { hp: 12, countdown: 5 }],
       [{ hp: 14, countdown: 3 }, { hp: 14, countdown: 4 }, { hp: 14, countdown: 5 }],
-      [{ hp: 16, countdown: 3 }, { hp: 16, countdown: 4 }, { hp: 16, countdown: 5 }],
     ],
     boss: { hp: 50, countdown: 5, attack: 6, boss: true },
   },

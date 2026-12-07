@@ -87,7 +87,7 @@ The first playable milestone remains one battle demonstrating bottle matching, c
 - A run has three boss fights; beating the final one wins the run. After beating a boss fight, the player chooses a new weapon, which replaces the current one (one weapon at a time). Weapons reset between runs.
 
 **Battle**
-- First battle: the player has 20 HP and faces 3 enemies with 10 HP each and countdowns of 4, 5, and 6 turns.
+- First battle: the player has 20 HP and faces 3 enemies with 8 HP each (before their types, below) and countdowns of 4, 5, and 6 turns.
 - When an enemy's countdown reaches 0, it deals 3 damage to the player, and its countdown resets.
 - The player wins when all enemies are dead and loses when HP reaches 0. Either result offers a restart.
 
@@ -115,10 +115,11 @@ The first playable milestone remains one battle demonstrating bottle matching, c
   - Shield: the boss starts shielded, and while shielded grey damage to it is halved (rounded down, at least 1). Any paint spend, used mix, or rainbow that hits the boss breaks the shield for 3 of the player's turns (moves), then it returns; the paint's own damage is not halved. Burn and grey matches do not break it. Paint that hits a shield already down does not extend it (Agent's choice, not yet reviewed). It has no separate ability timer (Developer decision, 2026-11-16). The card shows "Shield: up" with a blue outline, or "Shield broken: back in N" (pulsing at 1). Built in checkpoint 9.
   - Heal: every 3 turns, the boss heals 4 HP, up to its max HP. Built in checkpoint 9; the heal appears as a green number on the boss card.
 - Starting encounters (Developer accepted the Agent's numbers on 2026-11-16, to be tuned by playtesting; enemy countdowns shorten in later stages by the Developer's request, and the specific later-stage countdowns are the Agent's proposal):
-  - Stage 1: a first battle of 3 enemies with 10 HP and countdowns 4, 5, 6; a second battle of the same enemies with 12 HP; then a boss with 30 HP that hits for 4.
-  - Stage 2: 3 enemies with 12 HP and countdowns 4, 4, 5, then the same with 14 HP; then a boss with 40 HP that hits for 5.
-  - Stage 3: 3 enemies with 14 HP and countdowns 3, 4, 5, then the same with 16 HP; then a boss with 50 HP that hits for 6.
+  - Stage 1: a first battle of 3 enemies with 8 HP and countdowns 4, 5, 6; a second battle of the same enemies with 10 HP; then a boss with 30 HP that hits for 4.
+  - Stage 2: 3 enemies with 10 HP and countdowns 4, 4, 5, then the same with 12 HP; then a boss with 40 HP that hits for 5.
+  - Stage 3: 3 enemies with 12 HP and countdowns 3, 4, 5, then the same with 14 HP; then a boss with 50 HP that hits for 6.
   - The second battle of a stage is a bit tougher than the first (+2 HP each; Developer's choice, 2026-11-17).
+  - The regular enemies' HP above is 2 lower than it was before 2026-12-07, to make up for the enemy types below, which made fights harder (the Developer chose to keep overall difficulty about where it was; see `plan.md` for the simulator results).
   - Every boss has a countdown of 5 turns and attacks when it reaches 0, like other enemies, using its own damage.
 - Run screens (checkpoint 7, Agent proposal that the Developer did not object to): a progress strip shows the stage and whether it is a battle or a boss (one marker per encounter, so nine; the label reads "Stage 1/3: Battle 2/2"; done steps filled, the current step bold and underlined, bosses marked with a star). A boss fight shows one large card labeled Boss. After a won battle, a "Battle cleared!" or "Boss defeated!" screen shows HP, the paint kept, whether the player heals, and what comes next, with a Continue button; if a mix was still held it says the mix will be lost. Winning the final boss shows "Run won!" and losing shows "Run lost", each with a New run button.
 - Out of scope for Phase 3: character unlocks, saving, and extra encounter variety (Phase 4).
@@ -142,8 +143,14 @@ The first playable milestone remains one battle demonstrating bottle matching, c
 - The paint storage bottles (red, yellow, and blue) and the held mix (green, purple, or orange) have no wooden tile: they sit on their plain light cards (Developer's request, 2026-11-30, after first putting the tile behind the storage bottles; the tile is only for the board). An empty storage bottle is faded. The held mix's label is GRN, PUR, or ORG in the same pill as the RED, YEL, and BLU labels, on one line (it used to read "Orange mix" on two lines, which made the row taller and the page scroll while a mix was held).
 - Removing the gaps and padding makes the tile (and so every picture and all the text) larger for the same width of game, and the game's width is now (visible height - 121) / 2.23 pixels. The title row and the progress strip are sized in art pixels (the title is 109 wide, the progress label 128, the markers 70, the buttons about 100) so each stays on one line. Measured scale of the pictures: 1.07 on an iPhone 16 Pro in an in-app browser (402 by 874 with safe areas 62 and 34 and the allowances), 1.02 on a 390 by 844 phone in that situation, 1.41 on that phone with no floating bars, 1.19 on a 430 by 932 phone in an in-app browser, 1.05 on a 375 by 667 phone, and 1.32 and 1.72 on 1280 by 800 and 1440 by 1000 windows; a 360 by 740 phone with large bars scrolls 17 pixels as a last resort.
 
+**Enemy types** (Developer's choices, 2026-12-07: a small slice of encounter variety that reuses the four canvas faces)
+- A regular enemy has one of four types, shown by its face: happy (the baseline: no change), angry (hits the player for 1 more), tongue (its countdown is 1 shorter, never below 2), and neutral (3 more HP). The effect is added to the numbers the stage gives that enemy. The values are one table in `rules.ts` (`ENEMY_TYPE_EFFECTS`). Bosses have no type and show the blank canvas.
+- Each regular battle deals three different types out of the four at random from the game's seeded random numbers (so the same seed gives the same battle). The deal happens after the board is made, so a seed keeps its board. In the single-battle test mode (`?battle`) the types are dealt too; `?boss` has none.
+- The player sees the type as the face, and screen readers are told it ("Canvas 2 (attacks sooner)"). The stage tables are not changed by this beyond the HP note above.
+- Why the HP was lowered: dealing types raised the simulator bot's difficulty (tap bot win rate 3.9% down to 0.8%, build bot 7.0% down to 2.8%, averaged over the three weapons), and lowering every regular enemy's HP by 2 brought it back to 3.9% and 8.9%. The bot is weaker than a person, so these numbers compare changes and do not show how the game feels.
+
 **Enemy pictures** (Developer's art and sketch, 2026-11-18)
-- Enemies are drawn from `art/Canvases_Normal.png` (an easel with a canvas, with arms and legs) at the same pixel scale as the bottles. The four canvases with faces are the regular enemies; the blank canvas is the boss for now. Each battle deals the three regular enemies three different faces at random (repeatable for the same seed, and using separate random numbers so a game plays out the same); the boss uses the blank canvas.
+- Enemies are drawn from `art/Canvases_Normal.png` (an easel with a canvas, with arms and legs) at the same pixel scale as the bottles. The four canvases with faces are the regular enemies; the blank canvas is the boss for now. A regular enemy shows the face of its type (see "Enemy types"), and the boss uses the blank canvas.
 - Following the Developer's sketch (`reference/IMG_0150.HEIC`): the HP bar is under the canvas with the numbers inside it (for example 10/10), and the countdown splats (`art/Countdown Splat.png`) sit on the canvas's upper-right corner with the number on them: a red splat for the attack countdown and, on a boss, a green splat above it for the ability countdown. The splats overlap the corner (the Developer's choice) because at the shared scale each enemy is about as wide as a third of the screen. The splat pulses when a boss ability is one turn away. A shield that is up shows no green splat (it has no countdown while up); it shows the turns until it returns when broken, and a blue glow on the canvas while it is up.
 - The old card (a name, a bar, and text lines) is gone. A burning enemy shows "burn 2x3" after the numbers in its HP bar, and a boss has a small text note beside it with its ability and shield state ("Heal: acts in 3", "Shield: up (halves grey damage)"). The Developer asked for these text notes to stay only for testing and will replace them with pictures later. Names ("Canvas 1") are no longer drawn, but remain in messages and screen reader labels. An enemy that attacks flashes a red glow and shakes. A defeated enemy leaves an empty dashed slot marked "Defeated".
 - Layout: the game's width now follows a measured rule so the whole page fits the screen without scrolling at common sizes (a 390 by 844 phone, a 430 by 932 phone, a 1280 by 900 window, and tall windows); on shorter screens the board is no smaller than 320 pixels wide and the page scrolls a little (about 2 pixels at 1280 by 800, about 40 to 60 pixels on 740 to 760 pixel tall phones). The message line has a fixed height of two lines (it used to grow, which pushed the board down mid-move) and scrolls if a message is longer.
@@ -188,7 +195,7 @@ How the system works and the structural decisions that keep it coherent, consist
 
 The main parts of the system, what each is responsible for, and how they connect. Include a simple diagram.
 
-Status: Developer approved this structure on 2026-11-16. Nothing is implemented yet.
+Status: Developer approved this structure on 2026-11-16. It is built (checkpoints 2 to 10 and Phase 4); the sections below describe it as built, with later additions noted.
 
 ```
  Pointer events ──> ui/ (DOM + CSS) ──commands──> game/ (pure TypeScript)
@@ -217,9 +224,9 @@ What information the system keeps, where each piece lives, and how it moves and 
 
 How User input or other events lead to changes in state and then to what the User sees, hears, or receives.
 
-1. The player acts: swipes a bottle, or drags a storage bottle or held mix. `ui/` converts this to a command: `swap`, `spend`, `mix`, `useMix`, or `restart`.
+1. The player acts: swipes a bottle, or drags a storage bottle or held mix. `ui/` converts this to a command: `swap`, `useItem` (a tap on a board item), `spend`, `mix`, `useMix`, or a run command (`continueRun`, `chooseWeapon`, `chooseCharacter`, `restart`, `menu`).
 2. `game/` validates the command against the rules (for example, rejecting swipes while a mix is held, or a mix with a non-full bottle). A rejected command changes nothing.
-3. For an accepted command, `game/` returns the new state and an ordered list of events, such as `bottlesCleared`, `paintGained`, `burnTicked`, `enemyDied`, `enemyAttacked`, and `shuffled`.
+3. For an accepted command, `game/` returns the new state and an ordered list of events, such as `bottlesCleared`, `paintGained`, `enemyDamaged`, `enemyDied`, `enemyAttacked`, `itemUsed`, `inkBlotted`, and `shuffled`.
 4. `ui/` replays the events as animation and then shows the final state. If the two ever disagree, the state wins.
 5. Turn commands resolve in the order set out in "Turns".
 
@@ -227,7 +234,7 @@ How User input or other events lead to changes in state and then to what the Use
 
 The shared rules that establish the art style and keep the presentation consistent, such as branding, layout, color, type, motion, sound, and asset conventions.
 
-Direction from the pitch: playful, slightly chaotic, cartoony. Specific typography, palette, logo, and sound are not yet decided.
+Direction from the pitch: playful, slightly chaotic, cartoony. Typography is the Jersey pixel font and the pictures are the Developer's sprites (see "Text" and "Pictures"); a logo and sound are not decided.
 
 - Layout is one column, scaled to the viewport: enemies on top, then the storage bottles and held mix, then the board. One CSS layout model (grid or flexbox) is used throughout, with sizes relative to the board cell.
 - Colors and sizes are CSS variables defined in one place. Each paint's shape and label are defined with its color.

@@ -50,7 +50,7 @@ export function drawBossAbilities(rng: Rng, count: number = STAGES.length): Boss
 export function createRun(rng: Rng, characterId: CharacterId = DEFAULT_CHARACTER): RunState {
   const character = characterById(characterId);
   const battle = createBattle(rng, {
-    enemies: enemiesFor(0, 'battle', 0, []), weapon: character.weapon, paint: character.startPaint,
+    enemies: enemiesFor(0, 'battle', 0, []), weapon: character.weapon, paint: character.startPaint, dealTypes: true,
   });
   // Drawn after the first board so the abilities do not change which board a seed gives.
   return {
@@ -96,6 +96,7 @@ export function continueRun(run: RunState, rng: Rng): RunState {
   const heal = afterBoss ? POST_BOSS_HEAL : 0;
   const battle = createBattle(rng, {
     enemies: enemiesFor(next.stage, next.encounter, next.round, run.bossAbilities),
+    dealTypes: next.encounter === 'battle', // regular battles get typed enemies; the boss has none
     playerHp: Math.min(PLAYER_START_HP, run.battle.playerHp + heal),
     paint: run.battle.paint,
     weapon: run.battle.weapon,

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { takeTurn, type BattleState } from '../src/game/battle';
 import { chooseWeapon, continueRun, createRun, drawWeaponOffer, updateBattle, type RunState } from '../src/game/run';
+import { applyEnemyType } from '../src/game/enemytypes';
 import { createRng } from '../src/game/rng';
 import { PLAYER_START_HP, POST_BOSS_HEAL, STAGES, WEAPONS, type Weapon } from '../src/game/rules';
 import { cycleRng, withEdits } from './helpers';
@@ -32,7 +33,9 @@ describe('a new run', () => {
   it('starts at the first regular battle with full HP, no paint, and the paintball gun', () => {
     const run = createRun(createRng(5));
     expect(run).toMatchObject({ stage: 0, encounter: 'battle', phase: 'fighting' });
-    expect(run.battle.enemies.map((e) => [e.hp, e.countdown])).toEqual(STAGES[0]!.battles[0]!.map((e) => [e.hp, e.countdown]));
+    // Each regular enemy is the stage's enemy with its dealt type applied.
+    const expected = STAGES[0]!.battles[0]!.map((def, i) => applyEnemyType(def, run.battle.enemies[i]!.type!));
+    expect(run.battle.enemies.map((e) => [e.hp, e.countdown])).toEqual(expected.map((e) => [e.hp, e.countdown]));
     expect(run.battle.playerHp).toBe(PLAYER_START_HP);
     expect(run.battle.paint).toEqual({ red: 0, yellow: 0, blue: 0 });
     expect(run.battle.weapon).toBe('paintballGun');
@@ -85,7 +88,10 @@ describe('the order of encounters', () => {
     });
     for (let i = 0; i < ENCOUNTERS; i++) {
       seen.push(`${run.stage}:${run.encounter}:${run.round}:${run.battle.enemies.length}`);
-      const expected = run.encounter === 'boss' ? [STAGES[run.stage]!.boss] : STAGES[run.stage]!.battles[run.round]!;
+      const here = run;
+      const expected = run.encounter === 'boss'
+        ? [STAGES[run.stage]!.boss]
+        : STAGES[run.stage]!.battles[run.round]!.map((def, i) => applyEnemyType(def, here.battle.enemies[i]!.type!));
       expect(run.battle.enemies.map((e) => e.hp)).toEqual(expected.map((e) => e.hp));
       run = moveOn(winBattle(run));
     }
