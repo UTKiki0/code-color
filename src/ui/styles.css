@@ -150,7 +150,7 @@ button { cursor: pointer; }
 .enemy .ability.soon { animation: abilityPulse .8s ease-in-out infinite; }
 .enemy.shielded .canvas { filter: drop-shadow(0 0 3px #3b82f6) drop-shadow(0 0 3px #3b82f6); }
 .enemy.attack .canvas { animation: shake .4s; filter: drop-shadow(0 0 4px #dc2626) drop-shadow(0 0 4px #dc2626); }
-.enemy.empty { width: calc(82 * var(--pixel)); height: calc(106 * var(--pixel)); border: 2px dashed var(--line); border-radius: var(--radius); opacity: .55; display: grid; place-items: center; }
+.enemy.empty { width: calc(82 * var(--enemy-pixel)); height: calc(106 * var(--enemy-pixel)); border: 2px dashed var(--line); border-radius: var(--radius); opacity: .55; display: grid; place-items: center; }
 /* The HP bar sits under the picture with the numbers inside it, as in the Developer's sketch. */
 .hp-bar { position: relative; width: 100%; height: calc(19 * var(--pixel)); background: #e5e7eb; border: 2px solid var(--ink); border-radius: 9px; overflow: hidden; }
 .hp-bar > .fill { height: 100%; background: #16a34a; transition: width .25s; }
