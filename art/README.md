@@ -54,5 +54,4 @@ The canvas art is 82 art pixels wide, so three side by side (246) do not fit the
 
 ## Page background
 
-`Wall bricks.png`: 32 x 32 pixels, the red brick wall behind the whole page, repeating at the shared scale. It is "Bricks 2" from the "N64 texture pack B" by n64guy on OpenGameArt (https://opengameart.org/content/n64-texture-pack-b), licence CC0 (public domain). The pack's other textures are not used and are not in the repository.
-
+`Page background.png`: 32 x 32 pixels, a grey rock texture behind the whole page, repeating at the shared scale. It is "Rock 3" from the "N64 texture pack B" by n64guy on OpenGameArt (https://opengameart.org/content/n64-texture-pack-b), licence CC0 (public domain, confirmed on the page by the Developer). The pack's other textures are not used and are not in the repository. It replaced "Bricks 2" (the first choice, 2026-12-07) on the Developer's request; the file keeps a neutral name so the next swap does not rename it again.
