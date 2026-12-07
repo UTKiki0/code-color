@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Code: Color - showcase</title>
+  <link rel="stylesheet" href="reveal/reset.css">
+  <link rel="stylesheet" href="reveal/reveal.css">
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1. Concept -->
+  <section>
+    <div class="cols">
+      <div>
+        <h1>Code: <span>Color</span></h1>
+        <p>A painting-themed match-3 battle RPG that you play in your browser.</p>
+        <p class="small">Swipe bottles to match three, collect paint, mix it, and beat living canvases before their countdowns run out.</p>
+      </div>
+      <div style="flex:0 0 auto"><img class="shot" src="../breakdown/screenshot-02-battle.png" height="620" alt="A battle: three canvas enemies with countdown splats above a board of paint bottles"></div>
+    </div>
+    <aside class="notes">Draft for the Developer to rewrite in your own voice. One sentence on what it is: a match-3 where the enemies are painting canvases with attack countdowns. It runs in a browser on phones and desktops.</aside>
+  </section>
+
+  <!-- 2. Who it's for and the experience goal -->
+  <section>
+    <h2>Who it's for</h2>
+    <div class="cols">
+      <div class="panel">
+        <div class="tag">Players</div>
+        <p>RPG players who like experimenting with builds.</p>
+        <p class="small">Casual players should still understand the matching, paint, and mixing rules without learning a pile of systems.</p>
+      </div>
+      <div class="panel">
+        <div class="tag">Experience goal</div>
+        <p>Playful experimentation and manageable tension.</p>
+        <p class="small">Gather paint, watch the countdowns, plan between moves, and see how your weapon changes your approach.</p>
+      </div>
+    </div>
+    <aside class="notes">From the pitch (Users and Experience goals). Say whether outside playtesters have tried it yet; the project notes record none as of 2026-12-07.</aside>
+  </section>
+
+  <!-- 3. The experience -->
+  <section>
+    <h2>The experience</h2>
+    <div class="cols">
+      <div>
+        <ul class="small" style="font-size:34px">
+          <li>Swipe to match three or more bottles. Grey hurts enemies; red, yellow, and blue fill your paint.</li>
+          <li>Spend paint on an enemy, or mix two full bottles into green, purple, orange, or rainbow.</li>
+          <li>Enemy countdowns only move when you move.</li>
+          <li>A run is 3 stages: two battles, then a boss. Beat a boss, pick a new weapon.</li>
+          <li>Three characters; two are unlocked by playing and saved in the browser.</li>
+        </ul>
+      </div>
+      <div style="flex:0 0 auto" class="row">
+        <figure><img class="shot" src="../breakdown/screenshot-06-held-mix.png" height="500" alt="An orange mix held, with the blue bottle highlighted as a rainbow target"><figcaption>Holding a mix</figcaption></figure>
+        <figure><img class="shot" src="../breakdown/screenshot-03-boss.png" height="500" alt="A boss fight against one large canvas with a shield"><figcaption>A boss</figcaption></figure>
+      </div>
+    </div>
+    <aside class="notes">Optional: a live demo here at https://utkiki0.github.io/code-color/ (make a mix, drop it on an enemy). Everything on this slide is built and in the live game. Run length is not measured; do not quote a time.</aside>
+  </section>
+
+  <!-- 4. How the system works -->
+  <section>
+    <h2>How the system works</h2>
+    <div style="text-align:center"><img src="../breakdown/system-diagram.png" width="940" alt="The player's input goes to ui, which sends commands to game and gets back a new state and events; save stores unlocks; tests call game directly"></div>
+    <div class="row small" style="gap:48px;margin-top:10px">
+      <span><b>game/</b> holds every rule, with no screen</span>
+      <span><b>ui/</b> shows state and decides nothing</span>
+      <span>Tests drive the same commands</span>
+    </div>
+    <aside class="notes">The point to land: the rules are plain TypeScript with a seeded random number generator, so a test can force any outcome. 245 automated tests as of 2026-12-07. If the screen and the state ever disagree, the state wins.</aside>
+  </section>
+
+  <!-- 5. One key decision -->
+  <section>
+    <h2>One decision: one pixel scale</h2>
+    <div class="cols">
+      <div>
+        <ul style="font-size:34px">
+          <li>Every picture and every letter is drawn at the same size per art pixel.</li>
+          <li>Rejected: whole-number zoom (too wide or too small on phones) and a separate size for each element.</li>
+          <li>Cost: on the tightest phones everything gets a bit smaller so the page never scrolls.</li>
+        </ul>
+        <p class="small"><b>One exception today:</b> three enemy canvases are too wide for the board, so they are drawn about 13% smaller until the art is redrawn.</p>
+      </div>
+      <div style="flex:0 0 auto"><img class="shot" src="../breakdown/screenshot-04-full-paint.png" height="540" alt="Three canvas enemies the same width as the board below them"></div>
+    </div>
+    <aside class="notes">Sources: spec.md ("Pictures" and "Text"), art/README.md, plan.md (the 2026-12-07 enemy row entry). The first sprite pass used three different rates; the Developer chose one rate everywhere. Measured scale on phones is about 1.0 to 1.4. Other decisions you could tell instead: browser instead of Godot, or reworking mixes after you found them unrewarding.</aside>
+  </section>
+
+  <!-- 6. Where to try it -->
+  <section>
+    <h2>Try it</h2>
+    <div class="cols">
+      <div>
+        <p class="url">utkiki0.github.io/code-color</p>
+        <p class="small">Works on a phone or a desktop browser. Saved unlocks stay in your browser.</p>
+        <p class="small">Source: github.com/UTKiki0/code-color</p>
+      </div>
+      <div style="flex:0 0 auto"><img class="qr" src="qr.svg" alt="QR code for utkiki0.github.io/code-color"></div>
+    </div>
+    <aside class="notes">Leave this slide up for the open showcase. Press S to open the speaker view.</aside>
+  </section>
+
+</div></div>
+<script src="reveal/reveal.js"></script>
+<script src="reveal/notes.js"></script>
+<script>
+  Reveal.initialize({ width: 1280, height: 720, margin: 0.06, hash: true, controls: true, progress: true, transition: 'none', plugins: [RevealNotes] });
+</script>
+</body>
+</html>
