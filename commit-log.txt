@@ -1,0 +1,542 @@
+commit c4d88bb84c89d838c33e07882ef295af6e7f45a8
+Date:   2026-12-08T00:07:29-06:00
+
+Make the slide wording simpler and save the session transcript
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 59a51965ebc1683cd9acbdb2c515425871a68015
+Date:   2026-12-07T15:35:13-06:00
+
+Add the showcase deck (reveal.js) with speaker notes and a QR code
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 8c9ef16faf8a4c10044ce30bbe2af4c718ad2963
+Date:   2026-12-07T14:35:18-06:00
+
+Use the Rock 3 tile for the page background and drop the title and heading plates
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 0190315490ca0af953428247d976addce9af5da2
+Date:   2026-12-07T14:30:15-06:00
+
+Ignore the texture pack folder and retake the breakdown screenshots on the brick wall
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit e42eedb940e525ff876be92b257c48bce5614f65
+Date:   2026-12-07T14:27:44-06:00
+
+Add a brick wall page background with plates under the title and headings
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit fed2c59b0078e76ea1efb55bc218869637c2fe53
+Date:   2026-12-07T13:09:12-06:00
+
+Fit the Defeated slots to the board and add three more breakdown screenshots
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 427cd361df04336874eb2a392858bed2a4c6121e
+Date:   2026-12-07T13:05:43-06:00
+
+Shrink three-enemy row to fit the board, add system diagram and screenshots for the breakdown
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 33eed42762ccaa271c8d57c3108ad183eef46f76
+Date:   2026-12-07T12:55:24-06:00
+
+Add enemy types by canvas face, lower base HP, and add breakdown notes
+
+Regular enemies are dealt one of four types (happy, angry, tongue, neutral),
+shown by their face: angry hits for 1 more, tongue attacks sooner, neutral
+has 3 more HP. Base enemy HP is 2 lower to keep difficulty about the same
+(checked with the balance simulator). Also fixes stale spec statements and
+adds working notes for the project breakdown.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit f427861e8f03db9f9654f83e827115f753f86d27
+Date:   2026-11-30T23:44:08-06:00
+
+Save the session transcript
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit b9cd71e1e0ca2df5c74fb7e50bf452759392c6b2
+Date:   2026-11-30T17:03:37-06:00
+
+Draw the paint storage without the wooden tile
+
+Only the board has the tile now; the paint storage bottles and the held mix
+sit on their plain cards.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit abf2a14b92e2b7f49a0ccd194e50f52e2aeb7f55
+Date:   2026-11-30T17:00:34-06:00
+
+Draw the held mix without the wooden tile
+
+Only the paint storage bottles sit on the tile. The held mix label is now
+a one-line GRN/PUR/ORG pill so the palette row does not grow and the page
+does not scroll while a mix is held.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 781d3b19751d36183b914e279d7e9ca0d5ee10c5
+Date:   2026-11-30T16:35:55-06:00
+
+Square the board's corners
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 448787c18a268f87fcf1d7dd8bf9596d61c090ef
+Date:   2026-11-30T16:32:15-06:00
+
+Remove the black border around the board
+
+The wooden tile grid has no outline now; it keeps its rounded corners.
+Tile size and the page-height rule are adjusted to match.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit f4c1ed183ad54c222419178e9f7e055be04b6826
+Date:   2026-11-30T16:29:24-06:00
+
+Put the wooden tile behind the board and paint storage
+
+The board is a grid of the 32x32 wooden tile, one per bottle with no gaps,
+and storage bottles sit on one tile each. Removing gaps and padding makes
+tiles larger, so the page-height rule is re-fitted and the title row and
+progress strip are sized in art pixels so they stay on one line.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit afe46c64f4fabea35818c194f5f121eb579d0b21
+Date:   2026-11-30T16:15:18-06:00
+
+Set all text in the Jersey pixel font at the shared pixel scale
+
+Four Jersey fonts (10, 15, 20, 25) are shown at their native pixel sizes
+times the game's pixel scale, so a font pixel equals an art pixel. Bars and
+boxes are sized in art pixels, the progress markers are drawn in CSS, paint
+labels read RED/YEL/BLU, and the page-height rule is re-fitted. Fonts are
+bundled with their OFL licence and credited in research.md.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 7e8d6d6e5e70627f0ad90511364b14df973289d6
+Date:   2026-11-30T15:55:39-06:00
+
+Fit the page to phone screens and lock scrolling
+
+Keep clear of safe areas and floating browser bars, and size the game to
+the visible height so the whole game, including enemy stats, is on screen
+without scrolling. Compact layout: slim player HP bar, labels inside the
+paint meters, shorter progress strip, two-line message. Adds ?safeTop,
+?safeBottom, and ?insets test settings.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 2e52b7a2d8a7e9b812b6ddc45508ccfe5f850f02
+Date:   2026-11-30T15:44:09-06:00
+
+Ignore the large reference photo
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 52ad21a90293cc965ff2d2b8f9f09cf50429e221
+Date:   2026-11-18T15:33:21-06:00
+
+Draw enemies as canvas sprites with countdown splats and an HP bar
+
+Regular enemies get a random face from the four canvases (never repeated in
+a battle) and the boss uses the blank canvas, all at the shared pixel scale.
+The red attack splat and, for bosses, the green ability splat sit on the
+canvas corner, the HP bar holds the numbers, and burn and boss notes are
+temporary text. The page width rule is re-fitted for the taller enemies and
+the message line has a fixed height so the board no longer shifts.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit a34c2e50dc46fb5c41b58a92f3247098bfe599fe
+Date:   2026-11-17T13:14:09-06:00
+
+Draw all pixel art at one scale and document it
+
+Every sprite is drawn at tile/32 screen pixels per art pixel, where the
+tile is one board cell, so the board, paint storage, held mix, and dragged
+picture match. The rate is in styles.css, the spec, and a new art/README.md.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 3f2c78fd626317698b7c739df76095316f4b625b
+Date:   2026-11-17T12:33:15-06:00
+
+Use the sprite sheet for bottles and items, and rename white to grey
+
+Bottles, mixes, and items are drawn from art/Paint bottle.png (a 4x4 grid
+of 32-pixel tiles). The fourth bottle is now grey everywhere it is game
+content (code, text, styles, tests, spec), matching the sprites.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 25534e3c2f52ab79cae39446281b2b2f19adb75d
+Date:   2026-11-17T11:59:05-06:00
+
+Show an unlock popup per character, including after closing mid-run
+
+A popup (Character unlocked!, the name, a placeholder picture) appears when
+a run ends or the player leaves it with Rerun or Menu. Unlocks not yet
+announced are saved as pending, so closing the page mid-run shows the
+popups on the next visit. Replaces the end-screen text line.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 529354d7257c2fb7c62eef89a415ae4de1c3ad9d
+Date:   2026-11-17T11:31:36-06:00
+
+Announce unlocked characters only on the end-of-run screens
+
+The Run won and Run lost screens list everything unlocked during the run
+(for example Stroke and Roll for a first-time winner). Nothing is announced
+mid-run; the unlock is still saved at once.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit a886d354f031751f360b97df5bc2bf6956eaac70
+Date:   2026-11-17T03:41:07-06:00
+
+Add character select, Rerun and Menu, and unlock announcements (Phase 4, step 3)
+
+A select screen shows the three characters with locked ones dimmed and
+their unlock hints. Runs have Rerun and Menu buttons, unlocks are
+announced and saved, and a notice shows when progress cannot be saved.
+Adds ?unlockAll and ?character= test settings, ignores Restart, Menu and
+character choice during an animation, and fixes low-contrast hint text.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 1fbd617caabb1df2a99705b677916b8bbf6a1012
+Date:   2026-11-17T03:34:06-06:00
+
+Add characters, unlock rules, and saving (Phase 4, steps 1-2)
+
+Three characters with their own starting weapon and paint, a run that
+starts with the chosen character, unlock rules (defeat a boss, win a run),
+and a versioned localStorage save that survives missing, blocked, or
+corrupt storage. No screen yet. Adds the acceptance-check mapping.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit e74d28ffd1902106e963b84bdb80da7c924090ee
+Date:   2026-11-17T02:59:28-06:00
+
+Raise boss heal to 15, simplify float helpers, clean up docs (checkpoint 10)
+
+Boss heal is 15 (was 10). One floatEffects replaces five float helpers,
+the dead useAbility fallback is gone, SwapResult is used, stale comments
+are fixed. spec, plan, and research are brought up to date.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit edc7fe360f143e82ff86795ae3e923d2ad6fb0f5
+Date:   2026-11-17T02:43:44-06:00
+
+Add a second regular battle to each stage (checkpoint 10, step 4)
+
+Each stage is now two regular battles then the boss (nine encounters).
+The second battle is a bit tougher (+2 HP). One nextEncounter rule decides
+what follows, the progress strip shows nine steps, and ?battle=N&round=2
+plays a stage's second battle.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 75b8aeaad85fa5d972d8d47204e8b51a29007c0a
+Date:   2026-11-17T02:13:51-06:00
+
+Fix soft lock: green at full HP does nothing and can still make rainbow
+
+Green can be made at full HP so it can go into a rainbow, and dropping it
+on the player at full HP uses it up with no effect, which unlocks the
+board. Adds tests including an invariant that every makeable mix is usable.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit e27506b955c206323a826f928b89d8ca7bf76a69
+Date:   2026-11-17T01:55:07-06:00
+
+Add board items: line, bomb, and color clear (checkpoint 10, step 3)
+
+A match of 4 leaves a row or column line item, a T or L leaves a bomb
+(5x5), and a run of 5 leaves a color item. Tapping an item is a turn.
+Includes item rules, the tap and replay UI, shapes, and tests.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit c8cafd9bc430f9476559b19862a4c7ad008f5d44
+Date:   2026-11-17T01:21:08-06:00
+
+Rework mixes: green heals, orange spreads, stronger purple and rainbow (checkpoint 10)
+
+Green heals the player 5 HP (dropped on the player panel), orange deals 5
+to all enemies or 15 to a boss, purple burns 3x3, and rainbow deals 10 to
+all (20 to a boss) with slow 3 and burn 2x3. Adds boss flag, effect fields
+for boss damage, all-enemies, and player heal.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 6aee70b05bd8b8319416c2f37c67014ef6e1c6f2
+Date:   2026-11-17T00:36:35-06:00
+
+Add ink blot and shield boss abilities (checkpoint 9, steps 3-4)
+
+Ink blot turns 4 random bottles into empties and keeps the board playable;
+shield halves white damage and is broken by paint for 3 turns. All four
+abilities now exist, so each run draws three of the four.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit f274af2955e62dae9a903d756d7143fcc219c79b
+Date:   2026-11-16T20:01:54-06:00
+
+Add boss abilities: heal and paint thief (checkpoint 9, steps 1-2)
+
+Boss ability countdown and shared useAbility step, heal and paint thief
+(random tie-break), per-run ability draw, boss card ability line with
+pulse, ?ability= test setting, and a fix for boss names in messages.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit f8c43ddaf7d1915e986a166f16809b1228c9485b
+Date:   2026-11-16T17:45:24-06:00
+
+Add weapon choice after the first two bosses (checkpoint 8)
+
+Beating a boss other than the last draws two different weapons at
+random from all weapons; the player must choose one, with the held
+weapon labeled Keep, and the choice moves on to the next battle.
+Adds the choosingWeapon run phase, drawWeaponOffer and chooseWeapon,
+the choice screen, and the equipped weapon in the player panel.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit c8a4b7a20a609cf5c0e4adfa0b0c9fe1e7c40304
+Date:   2026-11-16T17:22:50-06:00
+
+Add run UI and single-battle test modes (checkpoint 7)
+
+The page now plays a full run: a progress strip, a boss card,
+between-battle screens with HP, kept paint and the next encounter,
+and run won/lost screens with a New run button. Test modes ?battle,
+?boss, and ?testing keep single battles and the weapon dropdown
+available.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 6c7a168e47a69c6f33cb4b606ad67d019e0c8168
+Date:   2026-11-16T17:14:44-06:00
+
+Add run structure and carry-over (checkpoint 6)
+
+A run is three stages of a regular battle and a boss. HP, paint, and
+the weapon carry over, the player heals 10 after each boss, and a held
+mix is discarded when a battle ends. createBattle takes a setup and
+enemies have their own attack damage so bosses hit harder. Tests cover
+the run rules.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 3a1e862def775442842d28e509958aa4920fa50f
+Date:   2026-11-16T17:10:43-06:00
+
+Specify Phase 3 runs, bosses, and checkpoints
+
+Record the run structure (three stages of a battle and a boss), HP and
+paint carry-over with a +10 heal after bosses, a weapon choice between
+two random weapons, boss abilities (paint thief, ink blot, shield,
+heal) assigned at random without repeats, starting encounters, and the
+scope change. Adds checkpoints 6 to 10 to the plan.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit f59302bc3185976003fb19c32293cbc4f9c8ee1e
+Date:   2026-11-16T16:36:14-06:00
+
+Rebalance white damage, yellow, and weapon bonuses
+
+White matches now deal 1 damage plus 1 per white beyond the third,
+for every weapon; the paintball gun adds +1 per match and the roller
+hits every enemy for the base amount. Direct yellow spends deal 3
+damage, and the brush adds 1 to yellow in addition to its longer red
+burn. Rules, spec, and tests updated.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 919f0383c476c4705746262675fcfb57becf7490
+Date:   2026-11-16T16:25:21-06:00
+
+Balance roller: 1 damage per white match to every enemy
+
+The roller dealt 1 damage per white bottle to every enemy, which
+felt too strong. It now deals 1 damage per match, whatever the
+match size. Spec, rules comment, and tests updated.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 5bce427bfcfe6c86552bab2844e1fcd2c3e6c1e1
+Date:   2026-11-16T16:21:15-06:00
+
+Speed up cascade steps after the third
+
+The first three steps play at normal speed; each later step takes 0.75
+of the previous step's time, down to 0.3 of normal. The replay waits
+and the CSS pop/fall durations share one speed value. Tuning numbers
+live in pace.ts, with tests for the curve.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit f56a4cd980c2dd05c21afb28c980f659007807c5
+Date:   2026-11-16T16:14:32-06:00
+
+Show per-step numbers and combo text during cascades
+
+Each cascade step now shows paint gained, white damage, and combo text
+over its matches while the enemy HP bars and paint meters update. White
+damage events carry the cells of their match. Replay logic lives in
+replay.ts and floating text in fx.ts.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 82466cb7e78182209caaf4daaa66e2d52763883c
+Date:   2026-11-16T15:57:43-06:00
+
+Animate cascades step by step with falling bottles
+
+The game now reports the board after each cleared step. The UI plays
+each step in order: matched bottles pop, the rest fall by the number of
+gaps beneath them, and new bottles drop in from above the board.
+Adds computeFalls with tests that check it against the real boards.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 1ce5544f4d7eefceae4fade444f06a454bad00f6
+Date:   2026-11-16T15:45:43-06:00
+
+Add playable battle UI (checkpoint 5)
+
+DOM + CSS interface over the game module: swipe to swap, drag paint
+to spend or mix, held mix with board lock, rainbow, win/lose and
+restart. Adds enemy maxHp for HP bars, a weapon dropdown, ?seed and
+?fullPaint test settings, and reduced-motion support.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit b6bc6d3ebb5c04e53fa898ae158e2815c52dbb29
+Date:   2026-11-16T15:38:51-06:00
+
+Add paint use, mixing, rainbow, and weapons (checkpoint 4)
+
+spend, mix, and useMix apply paint effects through one shared
+function driven by data in rules.ts. A held mix locks the board.
+The brush lengthens red burns and the roller hits all enemies.
+Vitest tests cover the paint, mix, rainbow, and weapon checks.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 40013166a3529b27409e5b6468b434ec1f8dc514
+Date:   2026-11-16T15:33:15-06:00
+
+Add battle state and turn rules (checkpoint 3)
+
+takeTurn resolves a swap in the approved order: matches and cascades,
+burn, removal of dead enemies, countdowns, attacks, then win/lose.
+Paint is capped at 9 and white matches hit one random enemy each.
+Vitest tests cover the turn-rule acceptance checks.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit b52662ccf885439bfae22f1e5884b2521483c225
+Date:   2026-11-16T15:26:38-06:00
+
+Add board logic and tests (checkpoint 2)
+
+Pure game module for the 7x7 board: matching, swap with rejection,
+cascades, refill, free shuffle, seedable RNG, and spawn weights in one
+rules file. Vitest tests cover the board acceptance checks.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit e4757d8ab21d118fda75ed0a88371b682727fd13
+Date:   2026-11-16T15:12:53-06:00
+
+Add battle spec, plan checkpoints, and project scaffold
+
+Record the approved web stack, battle rules, and architecture in the
+project documents. Scaffold Vite + TypeScript + Vitest with a GitHub
+Pages deploy workflow (checkpoint 1).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+----
+commit 4987954827104a4c39ad2cfa367e021909d4ac7c
+Date:   2026-11-02T13:55:59-06:00
+
+Add repository setup session transcript
+
+----
+commit 873e41ffc6c702ae19659a17fc950fbc3eae218f
+Date:   2026-11-02T13:42:07-06:00
+
+Add project documents and Code: Color pitch draft
+
+----
